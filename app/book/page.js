@@ -9,11 +9,12 @@ import { addD, ATHA_WHATSAPP, today, nights, num, dL, waLink } from '@/lib/util'
 function BookForm() {
   const params = useSearchParams();
   const [info, setInfo] = useState({});
-  const [ci, setCi] = useState(addD(today(), 1));
-  const [co, setCo] = useState(addD(today(), 3));
+  const [ci, setCi] = useState(() => { const d = params.get('checkin'); return /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d >= today() ? d : addD(today(), 1); });
+  const [co, setCo] = useState(() => { const d = params.get('checkout'); const start = params.get('checkin'); return /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d > (start || addD(today(), 1)) ? d : addD(today(), 3); });
   const [rooms, setRooms] = useState(null);
   const [picks, setPicks] = useState(params.get('room') ? [params.get('room')] : []);
   const [count, setCount] = useState(1);
+  const [adults, setAdults] = useState(() => Math.min(20, Math.max(1, Number(params.get('adults')) || 2)));
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
@@ -51,8 +52,8 @@ function BookForm() {
     const f = Object.fromEntries(new FormData(e.currentTarget));
     setStep(2);
     if (rooms && rooms.length === 0) return setErr('No rooms are free for these dates. Please try other dates or WhatsApp us.');
-    setBusy(true);
     if (rooms && nRooms > rooms.length) return setErr(`Only ${rooms.length} room${rooms.length === 1 ? ' is' : 's are'} free for these dates.`);
+    setBusy(true);
     const pref = chosen.length ? `Preferred rooms: ${chosen.map((r) => r.name).join(', ')}\n` : '';
     const wants = [
       extras.breakfast ? `Breakfast requested (${breakfastGuests} people per room; price to be confirmed)` : null,
@@ -91,14 +92,14 @@ function BookForm() {
   }
 
   return (
-    <form className="card" onSubmit={submit}>
+    <form className="card modern-booking" onSubmit={submit}>
       <div className="booking-steps" aria-label="Booking steps"><span className={step >= 1 ? 'done' : ''}>1 · Dates & rooms</span><span className={step >= 2 ? 'done' : ''}>2 · Your details</span><span>3 · Confirmation</span></div>
-      <h1 style={{ fontSize: 28, marginBottom: 6 }}>Request your island stay</h1>
+      <p className="discover-eyebrow">Plan your stay · Sh. Kanditheemu</p><h1 style={{ fontSize: 28, marginBottom: 6 }}>Your perfect island escape</h1>
       <p className="muted" style={{ marginTop: 0 }}>Choose your dates and how many rooms you need. We confirm every request personally.</p>
       <div className="fg">
         <label>Check-in<input type="date" required min={today()} value={ci} onChange={(e) => { setCi(e.target.value); if (co <= e.target.value) setCo(addD(e.target.value, 1)); }} /></label>
         <label>Check-out<input type="date" required min={addD(ci || today(), 1)} value={co} onChange={(e) => setCo(e.target.value)} /></label>
-        <label>Adults<input name="adults" type="number" min="1" max="20" defaultValue="2" /></label>
+        <label>Adults<input name="adults" type="number" min="1" max="20" value={adults} onChange={(e) => setAdults(Math.min(20, Math.max(1, +e.target.value || 1)))} /></label>
         <label>Children<input name="children" type="number" min="0" max="20" defaultValue="0" /></label>
       </div>
 
@@ -109,7 +110,7 @@ function BookForm() {
         <>
           <p className="small muted" style={{ marginTop: 0 }}>{rooms.length} room{rooms.length === 1 ? ' is' : 's are'} free. Tick the rooms you'd like, or just tell us how many you need.</p>
           {!chosen.length ? <label style={{ maxWidth: 220, marginBottom: 10 }}>Number of rooms<input type="number" min="1" max={rooms.length} value={count} onChange={(e) => setCount(Math.max(1, +e.target.value || 1))} /></label> : null}
-          <div className="pick">
+          <div className="pick modern-room-picks">
             {rooms.map((r) => (
               <label key={r.id} className={`opt ${picks.includes(r.id) ? 'on' : ''}`}>
                 <input type="checkbox" checked={picks.includes(r.id)} onChange={() => toggle(r.id)} />
@@ -122,7 +123,7 @@ function BookForm() {
         </>
       )}
 
-      <h2 style={{ fontSize: 18, margin: '20px 0 10px' }}>Additional services (optional)</h2>
+      <h2 style={{ fontSize: 18, margin: '20px 0 10px' }}>Make your stay special</h2>
       <p className="small muted" style={{ marginTop: 0 }}>Tick anything you are interested in. We'll confirm availability and the final charges before adding them to your booking.</p>
       <div className="grid" style={{ gap: 10 }}>
         <label className="check"><input type="checkbox" checked={extras.breakfast} onChange={(e) => setExtras((x) => ({ ...x, breakfast: e.target.checked }))}/> Breakfast — MVR 50 per room for up to 2 people</label>
