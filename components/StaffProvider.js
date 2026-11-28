@@ -134,32 +134,52 @@ export default function StaffProvider({ children }) {
   const newReq = data.bookings.filter((b) => b.status === 'request').length;
   const value = { ...data, loaded, profile, isAdmin, reload, run, toast, open, close, replace, closeAll, confirm, session };
   const tabs = [
-    ['/staff', 'Dashboard', 'Home'], ['/staff/reservations', 'Reservations', 'Bookings', newReq],
-    ['/staff/billing', 'Billing & Payments', 'Billing'], ['/staff/website', 'Website & Gallery', 'Website'],
-    ['/staff/finance', 'Finance & Reports', 'Finance'], ['/staff/settings', 'Settings', 'Settings'],
+    ['/staff', 'Overview', 'Home', '▦'],
+    ['/staff/reservations', 'Reservations', 'Bookings', '▤', newReq],
+    ['/staff/billing', 'Billing & payments', 'Billing', '▣'],
+    ['/staff/website', 'Website & gallery', 'Website', '▧'],
+    ['/staff/finance', 'Finance & reports', 'Finance', '◫'],
+    ['/staff/settings', 'Settings', 'Settings', '⚙'],
   ];
   const on = (h) => (h === '/staff' ? path === h : path.startsWith(h));
-  const nav = (short) => tabs.map(([h, l, sl, n]) => (
-    <Link key={h} href={h} className={on(h) ? 'on' : ''}>{short ? sl : l}{n ? <span className="badge">{n}</span> : null}</Link>
+  const activeTitle = tabs.find(([h]) => on(h))?.[1] || 'Overview';
+  const nav = (short) => tabs.map(([h, label, small, glyph, n]) => (
+    <Link key={h} href={h} aria-current={on(h) ? 'page' : undefined} className={on(h) ? 'on' : ''}>
+      <span className="staff-nav-symbol" aria-hidden="true">{glyph}</span>
+      <span className="staff-nav-label">{short ? small : label}</span>
+      {n ? <span className="badge">{n}</span> : null}
+    </Link>
   ));
   const top = stack[stack.length - 1];
   const Cmp = top ? SHEETS[top.type] : null;
 
   return (
     <StaffCtx.Provider value={value}>
-      <header className="top">
+      <header className="top staff-top">
         <div className="top-in">
           <Link href="/staff" className="brand">
             <img src={data.settings.logo_url || '/logo.png'} alt="" />
-            <span><b>{data.settings.name || 'Atha Inn'}</b><small>{profile.name || profile.email} · Admin</small></span>
+            <span><b>{data.settings.name || 'ATHA INN'}</b><small>Guesthouse management</small></span>
           </Link>
-          <Link href="/" className="icon-btn" target="_blank">Website</Link>
-          <button className="icon-btn" onClick={() => supabase.auth.signOut()}>Log out</button>
+          <div className="staff-account">
+            <div className="staff-identity"><strong>{profile.name || profile.email}</strong><span>Administrator</span></div>
+            <Link href="/" className="icon-btn staff-site-link" target="_blank" rel="noopener noreferrer">↗ <span>View website</span></Link>
+            <button type="button" className="icon-btn staff-logout" onClick={() => supabase.auth.signOut()}>Sign out</button>
+          </div>
         </div>
-        <nav className="tabs">{nav(false)}</nav>
+        <nav className="tabs staff-tabs" aria-label="Staff navigation">{nav(false)}</nav>
       </header>
-      <main className="staff-main">{loaded ? children : <div className="empty">Loading…</div>}</main>
-      <nav className="nav-bottom">{nav(true)}</nav>
+      <main className="staff-main staff-main-modern">
+        <div className="staff-section-head">
+          <div><p className="staff-eyebrow">ATHA INN · OPERATIONS</p><h1>{activeTitle}</h1></div>
+          <div className="staff-section-actions">
+            <button type="button" className="btn staff-refresh" onClick={() => reload()} title="Refresh data">↻ <span>Refresh</span></button>
+            <button type="button" className="btn pri" onClick={() => open('bookingForm')}>+ New booking</button>
+          </div>
+        </div>
+        {loaded ? children : <div className="staff-loading" role="status">Loading your dashboard…</div>}
+      </main>
+      <nav className="nav-bottom staff-mobile-nav" aria-label="Mobile staff navigation">{nav(true)}</nav>
       {Cmp ? <Cmp key={top.key} {...top.props} /> : null}
       {msg ? <div className="toast" role="status">{msg}</div> : null}
     </StaffCtx.Provider>
