@@ -164,7 +164,7 @@ export default function StaffProvider({ children }) {
           <div className="staff-account">
             <div className="staff-identity"><strong>{profile.name || profile.email}</strong><span>Administrator</span></div>
             <Link href="/" className="icon-btn staff-site-link" target="_blank" rel="noopener noreferrer">↗ <span>View website</span></Link>
-            <button type="button" className="icon-btn staff-logout" onClick={() => supabase.auth.signOut()}>Sign out</button>
+            <button type="button" className="icon-btn staff-logout" onClick={() => supabase.auth.signOut()} aria-label="Sign out">⎋ <span>Sign out</span></button>
           </div>
         </div>
         <nav className="tabs staff-tabs" aria-label="Staff navigation">{nav(false)}</nav>
