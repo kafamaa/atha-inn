@@ -640,3 +640,29 @@ html{scroll-padding-top:96px}
 @media(max-width:800px){.island-preview-heading{grid-template-columns:1fr}.island-preview-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){.island-preview-grid{grid-template-columns:1fr}.island-preview-card{min-height:200px}.island-guide-page-hero .section{padding-top:38px;padding-bottom:45px}.island-guide-page #discover>.section{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){.island-preview-card{transition:none}.island-preview-card:hover{transform:none}}
+
+
+/* ATHA INN gallery slideshow: calm island photo storytelling */
+.gallery-slider{width:100%;max-width:1130px;margin:24px auto 0}
+.gallery-slider-stage{height:clamp(280px,49vw,590px);position:relative;overflow:hidden;border-radius:27px;background:#0c5059;box-shadow:0 24px 55px rgba(9,50,61,.16);isolation:isolate}
+.gallery-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s;pointer-events:none}
+.gallery-slide.is-active{opacity:1;visibility:visible;transition:opacity .8s ease;pointer-events:auto}
+.gallery-slide img,.gallery-slide video{height:100%;width:100%;object-fit:cover;display:block}
+.gallery-slide video{background:#061d24;object-fit:contain}
+.gallery-slider-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(4,22,27,.68) 100%)}
+.gallery-slider-caption{position:absolute;z-index:2;left:clamp(20px,4vw,45px);right:clamp(20px,4vw,45px);bottom:clamp(22px,3.6vw,38px);color:#fff;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-shadow:0 2px 13px rgba(0,0,0,.4)}
+.gallery-slider-caption span{letter-spacing:.18em;font-weight:800;font-size:10px;color:#c9eee9}
+.gallery-slider-caption strong{font-size:clamp(21px,3vw,33px);font-weight:800;letter-spacing:-.04em;line-height:1.15;max-width:720px}
+.gallery-slider-caption small{font-size:12px;color:#ecf7f4;font-weight:700}
+.gallery-slider-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.65);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;font-size:31px;line-height:1;color:#145058;box-shadow:0 4px 16px rgba(0,0,0,.14);transition:background .18s ease,transform .18s ease}
+.gallery-slider-prev{left:16px}
+.gallery-slider-next{right:16px}
+.gallery-slider-nav:hover{background:#fff;transform:translateY(-50%) scale(1.07)}
+.gallery-slider-expand{position:absolute;top:18px;right:18px;z-index:4;background:rgba(4,38,46,.56);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:99px;padding:8px 12px;min-height:40px;font-size:12px;font-weight:750;cursor:pointer}
+.gallery-slider-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:15px 2px 0}
+.gallery-slider-dots{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.gallery-slider-dots button{border:0;border-radius:100px;width:9px;height:9px;padding:0;background:#bfd7d3;cursor:pointer;transition:width .22s ease,background .22s ease}
+.gallery-slider-dots button.on{width:28px;background:#0d8279}
+.gallery-slider-pause{border:0;background:transparent;color:#3d6868;font-size:12px;cursor:pointer;padding:8px 10px;font-weight:800}
+@media(max-width:600px){.gallery-slider-stage{height:clamp(270px,77vw,390px);border-radius:18px}.gallery-slider-prev{left:9px}.gallery-slider-next{right:9px}.gallery-slider-nav{width:37px;height:37px;font-size:27px}.gallery-slider-caption{left:20px;right:20px;bottom:17px}.gallery-slider-caption strong{font-size:21px}.gallery-slider-expand{right:11px;top:10px}.gallery-slider-expand span{display:none}}
+@media(prefers-reduced-motion:reduce){.gallery-slide,.gallery-slide.is-active,.gallery-slider-nav,.gallery-slider-dots button{transition:none!important}}
