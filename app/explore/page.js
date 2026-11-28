@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import PublicNav from '@/components/PublicNav';
 import IslandGuide from '@/components/IslandGuide';
+import { IslandExperience } from '@/components/IslandExperience';
 
 export const revalidate = 60;
 export const metadata = {
@@ -28,6 +29,7 @@ export default async function ExplorePage() {
           </div>
         </div>
         <IslandGuide items={info.island_guide} />
+        <IslandExperience />
         <div className="section island-guide-bottom">
           <h2>Make Kanditheemu your next stay.</h2>
           <p>Enjoy the island at your own pace, with ATHA INN as your comfortable base.</p>
