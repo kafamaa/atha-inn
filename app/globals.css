@@ -604,3 +604,39 @@ html{scroll-padding-top:96px}
 #discover .discover-jumps a{transition:background .2s ease,transform .2s ease}
 #discover .discover-jumps a:hover{transform:translateY(-2px)}
 #discover+.island-day-section{padding-top:clamp(45px,6vw,75px)}
+
+
+/* Concise homepage island preview and dedicated local guide */
+.island-preview{padding-top:clamp(40px,6vw,70px);padding-bottom:clamp(55px,7vw,90px)}
+.island-preview-heading{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:end;margin-bottom:24px}
+.island-preview-heading h2{font-size:clamp(32px,4.8vw,53px);letter-spacing:-.055em;line-height:1.09;margin:0}
+.island-preview-heading h2 em{color:#139a8e;font-style:normal}
+.island-preview-heading>p{color:#697f7b;line-height:1.75;max-width:370px;margin:0}
+.island-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.island-preview-card{display:flex;flex-direction:column;align-items:flex-start;min-height:246px;border-radius:24px;padding:24px;background:linear-gradient(150deg,#f6fcf9,#e5f6ee);border:1px solid #d9ebe2;color:#133f40;text-decoration:none;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.island-preview-card:nth-child(2){background:linear-gradient(150deg,#fffaf1,#f8edda);border-color:#f0e5cf}
+.island-preview-card:nth-child(3){background:linear-gradient(150deg,#f3fbfd,#e0f0f5);border-color:#d8eaf0}
+.island-preview-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(13,72,70,.1);border-color:#93c7bd}
+.island-preview-icon{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.65);font-size:27px;display:grid;place-items:center;margin-bottom:22px}
+.island-preview-card h3{font-size:23px;letter-spacing:-.04em;margin-bottom:7px}
+.island-preview-card p{font-size:14px;color:#65817d;line-height:1.55;margin:0 0 18px}
+.island-preview-arrow{color:#0b766f;font-size:13px;font-weight:800;margin-top:auto}
+.island-preview-bottom{display:flex;justify-content:center;margin-top:24px}
+.island-preview-bottom .btn{min-height:48px}
+.island-guide-page{background:#f7faf8}
+.island-guide-page-hero{background:radial-gradient(circle at 85% 12%,#278d91,#0e5d68 58%,#0c4651);color:#fff}
+.island-guide-page-hero .section{padding-top:62px;padding-bottom:66px}
+.island-guide-page-hero .island-kicker{color:#c7f2e5}
+.island-guide-page-hero h1{font-size:clamp(38px,6.5vw,76px);letter-spacing:-.06em;line-height:1.06;max-width:850px}
+.island-guide-page-hero p:not(.island-kicker){font-size:17px;line-height:1.7;max-width:650px;color:#d7efea}
+.island-back-link{display:inline-block;color:#fff!important;font-size:13px;font-weight:750;text-decoration:none;margin-bottom:32px}
+.island-back-link:hover{text-decoration:underline}
+.island-guide-page #discover{background:transparent}
+.island-guide-page #discover>.section{padding-top:50px}
+.island-guide-bottom{border-top:1px solid #dfebe7;text-align:center}
+.island-guide-bottom h2{font-size:clamp(27px,4vw,43px)}
+.island-guide-bottom p{color:#637c78}
+.island-guide-bottom .row{justify-content:center}
+@media(max-width:800px){.island-preview-heading{grid-template-columns:1fr}.island-preview-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.island-preview-grid{grid-template-columns:1fr}.island-preview-card{min-height:200px}.island-guide-page-hero .section{padding-top:38px;padding-bottom:45px}.island-guide-page #discover>.section{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){.island-preview-card{transition:none}.island-preview-card:hover{transform:none}}
