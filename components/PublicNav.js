@@ -5,7 +5,8 @@ import Link from 'next/link';
 const links = [
   ['/#rooms', 'Rooms'],
   ['/#services', 'Services'],
-  ['/#discover', 'Explore the island'],
+  ['/#island-story', 'Our island'],
+  ['/#discover', 'Explore places'],
   ['/#gallery', 'Gallery'],
   ['/#contact', 'Contact'],
   ['/track', 'Track booking'],
