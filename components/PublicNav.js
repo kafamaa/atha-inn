@@ -6,7 +6,7 @@ const links = [
   ['/#rooms', 'Rooms'],
   ['/#services', 'Services'],
   ['/#island-story', 'Our island'],
-  ['/#discover', 'Explore places'],
+  ['/explore', 'Island guide'],
   ['/#gallery', 'Gallery'],
   ['/#contact', 'Contact'],
   ['/track', 'Track booking'],
