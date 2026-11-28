@@ -110,7 +110,7 @@ function IslandGuide({ items }) {
                     ? <img className="discover-photo" src={x.photo_url} alt={x.name} loading="lazy" />
                     : <div className="discover-icon" aria-hidden="true">{g.id === 'sights' ? '🌴' : g.id === 'food' ? '🍽️' : g.id === 'rides' ? '🛺' : '🧭'}</div>}
                   <div><h4>{x.name}</h4>{x.description ? <p>{x.description}</p> : null}</div>
-                  {x.phone ? <a href={`tel:+960${String(x.phone).replace(/\\D/g, '').slice(-7)}`} className="discover-contact">Call {x.phone}</a> : null}
+                  {x.phone ? <a href={`tel:+960${String(x.phone).replace(/\D/g, '').slice(-7)}`} className="discover-contact">Call {x.phone}</a> : null}
                 </article>)}
               </div>
             </div>
