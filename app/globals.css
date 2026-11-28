@@ -514,3 +514,81 @@ html{scroll-padding-top:96px}
  .island-booking .stay-search-fields>label:nth-child(3){grid-column:auto}
  .island-booking .stay-submit{grid-column:auto}
 }
+
+
+/* ATHA INN · Kanditheemu visual storytelling */
+.island-kicker{font-size:11px!important;line-height:1.5;letter-spacing:.17em;text-transform:uppercase;color:#188d83;font-weight:850;margin:0 0 14px!important}
+.island-introduction{padding-top:clamp(82px,10vw,124px)!important;padding-bottom:clamp(44px,6vw,74px)!important}
+.island-intro-heading,.island-visual-head,.island-day-header{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,6vw,90px);align-items:end}
+.island-intro-heading h2,.island-visual-head h2,.island-day-header h2{font-size:clamp(37px,5.2vw,65px);line-height:1.05;max-width:680px;letter-spacing:-.06em;margin:0}
+.island-intro-heading em,.island-visual-head em,.island-day-header em{font-style:normal;color:#159587}
+.island-intro-heading>p,.island-visual-head>p,.island-day-header>p{max-width:390px;margin:0 0 4px;color:#657c7b;line-height:1.8;font-size:15px}
+.island-story-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:34px;padding:23px 12px;border-radius:24px;background:#fff;border:1px solid #e4eeeb;box-shadow:0 17px 44px rgba(14,71,70,.055)}
+.island-story-stats>div{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:11px 21px;border-right:1px solid #e4eeeb}
+.island-story-stats>div:last-child{border-right:none}
+.island-stat-symbol{display:grid;place-items:center;border-radius:12px;background:#e5f6f0;color:#0f867b;font-size:22px;font-weight:700;width:43px;height:43px;margin-bottom:8px}
+.island-story-stats strong{font-size:17px;color:#164447;letter-spacing:-.025em}
+.island-story-stats small{font-size:12px;color:#728985;line-height:1.4}
+.island-visual-band{background:linear-gradient(170deg,#eaf8f4 0%,#f2f9f5 45%,#f9f5e9 100%);position:relative;overflow:hidden}
+.island-visual-band::before{content:'';position:absolute;width:420px;height:420px;right:-160px;top:-230px;border:1px solid rgba(15,143,130,.19);border-radius:50%;box-shadow:0 0 0 80px rgba(255,255,255,.12),0 0 0 160px rgba(16,137,120,.03);pointer-events:none}
+.island-visual-band>.section{position:relative;z-index:1}
+.island-visual-head{margin-bottom:30px}
+.island-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.island-feature{min-height:345px;border:1px solid rgba(13,108,101,.11);border-radius:24px;padding:23px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s ease,box-shadow .25s ease;position:relative;overflow:hidden;isolation:isolate}
+.island-feature::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.65;background:radial-gradient(circle at 90% 9%,rgba(255,255,255,.68) 0 21%,transparent 22%),radial-gradient(circle at 10% 85%,rgba(255,255,255,.18) 0 35%,transparent 36%)}
+.island-feature:hover{transform:translateY(-6px);box-shadow:0 21px 38px rgba(16,75,74,.13)}
+.island-feature-1{background:linear-gradient(155deg,#c7e4db,#a1cbc4)}
+.island-feature-2{background:linear-gradient(155deg,#bfded4,#77bfa9)}
+.island-feature-3{background:linear-gradient(155deg,#cceaf0,#88c9d9)}
+.island-feature-4{background:linear-gradient(155deg,#f8e6c1,#ebc9a0)}
+.island-feature-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.island-feature-top>span:first-child{font-size:10px;letter-spacing:.14em;font-weight:900;color:#275f5e}
+.island-feature-top>span:last-child{display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(255,255,255,.55);border-radius:18px;font-size:27px;background:rgba(255,255,255,.26)}
+.island-feature-bottom{margin-top:auto}
+.island-feature-tag{display:inline-flex;padding:5px 10px;border-radius:50px;background:rgba(255,255,255,.5);font-size:11px;font-weight:800;color:#225e59;margin-bottom:15px}
+.island-feature h3{font-size:clamp(20px,2.1vw,28px);line-height:1.08;margin:0 0 11px;letter-spacing:-.04em;color:#133f41}
+.island-feature p{font-size:13px;line-height:1.65;color:#315c5a;margin:0}
+.island-visual-action{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.island-visual-action .btn{min-width:190px}
+.island-day-section{padding-top:clamp(55px,7vw,90px);padding-bottom:clamp(55px,7vw,90px)}
+.island-day-header{margin-bottom:35px}
+.island-day-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.island-day-item{position:relative;padding:20px 18px;background:#fff;border:1px solid #e1ece7;border-radius:20px;min-height:218px;box-shadow:0 12px 30px rgba(13,76,73,.04)}
+.island-day-marker{width:46px;height:46px;border-radius:14px;background:#e5f5ef;color:#0d756b;display:grid;place-items:center;font-size:17px;font-weight:850;margin-bottom:18px}
+.island-day-copy>span{display:block;color:#0c8b7e;font-size:10px;letter-spacing:.13em;font-weight:850;margin-bottom:8px}
+.island-day-item h3{font-size:19px;line-height:1.18;letter-spacing:-.04em;margin-bottom:8px}
+.island-day-item p{font-size:12px;color:#697e7b;line-height:1.6;margin:0}
+.island-travel-note{display:flex;justify-content:space-between;align-items:center;gap:22px;border-radius:22px;background:#0e4c53;color:#fff;margin-top:22px;padding:26px 30px}
+.island-travel-note strong{font-size:20px;letter-spacing:-.035em}
+.island-travel-note p{max-width:660px;color:#c9e4e2;font-size:13px;margin:5px 0 0;line-height:1.6}
+.island-travel-note .btn{white-space:nowrap;flex-shrink:0}
+.discover-card{transition:transform .25s ease,box-shadow .25s ease}
+.discover-card:hover{transform:translateY(-4px);box-shadow:0 17px 35px rgba(8,65,68,.1)}
+@media(max-width:1050px){
+.island-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.island-feature{min-height:280px}
+.island-day-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:730px){
+.island-intro-heading,.island-visual-head,.island-day-header{grid-template-columns:1fr;gap:14px}
+.island-introduction{padding-top:68px!important}
+.island-story-stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0}
+.island-story-stats>div{padding:16px;border-bottom:1px solid #e4eeeb}
+.island-story-stats>div:nth-child(even){border-right:none}
+.island-story-stats>div:nth-child(n+3){border-bottom:none}
+.island-feature-grid{gap:12px}
+.island-feature{min-height:270px;padding:18px}
+.island-feature h3{font-size:22px}
+.island-day-timeline{gap:12px}
+.island-travel-note{flex-direction:column;align-items:flex-start;padding:22px}
+}
+@media(max-width:460px){
+.island-story-stats{grid-template-columns:1fr}
+.island-story-stats>div{border-right:none;border-bottom:1px solid #e4eeeb!important}
+.island-story-stats>div:last-child{border-bottom:none!important}
+.island-feature-grid,.island-day-timeline{grid-template-columns:1fr}
+.island-feature{min-height:245px}
+.island-feature h3{font-size:24px}
+.island-day-item{min-height:auto}
+}
+@media(prefers-reduced-motion:reduce){.island-feature,.discover-card{transition:none!important}.island-feature:hover,.discover-card:hover{transform:none!important}}
