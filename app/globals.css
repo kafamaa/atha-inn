@@ -461,3 +461,56 @@ html{scroll-padding-top:96px}
  .stay-search-fields input[type="date"],.stay-search-fields select{min-height:46px;font-size:14px}
  .stay-search-section+.section,.stay-search-section+.welcome,.stay-search-section+.section[style]{padding-top:60px!important}
 }
+
+
+/* Clean, elegant ATHA INN island booking panel */
+.stay-search-section{max-width:1320px;margin-top:-54px}
+.island-booking{max-width:1180px;padding:28px 32px 20px;background:#fff;border:1px solid #e0ede9;border-radius:26px;box-shadow:0 26px 72px rgba(11,64,66,.17),0 3px 10px rgba(11,64,66,.04)}
+.island-booking-intro{margin-bottom:22px}
+.island-booking-kicker{display:flex;align-items:center;gap:9px;color:#15897b;font-size:10px;letter-spacing:.2em;font-weight:850;margin-bottom:9px}
+.island-booking-sun{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#e4f7ee;color:#238f75;font-size:14px}
+.island-booking-heading{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.island-booking-heading h2{font-size:clamp(22px,2.5vw,29px);line-height:1.15;font-weight:800;letter-spacing:-.045em;color:#133c40;margin:0 0 5px}
+.island-booking-heading p{font-size:13px;margin:0;color:#738786;line-height:1.5}
+.island-booking-location{flex-shrink:0;border:1px solid #e5eee9;background:#f9fcfa;border-radius:999px;padding:8px 13px;color:#497775;font-size:11px;font-weight:750;white-space:nowrap}
+.island-booking-location span{font-size:16px;margin-right:3px}
+.island-booking .stay-search-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.85fr) minmax(195px,1.05fr);gap:12px;align-items:end}
+.island-booking .stay-search-fields>label{padding:11px 14px 9px;border:1px solid #dcebe7;border-radius:15px;background:#f9fcfb;min-height:78px;display:flex;flex-direction:column;justify-content:center;gap:7px;transition:border-color .2s ease,box-shadow .2s ease}
+.island-booking .stay-search-fields>label:focus-within{border-color:#54ad9d;box-shadow:0 0 0 3px rgba(45,167,146,.12)}
+.island-booking .field-caption{font-size:10px;letter-spacing:.11em;font-weight:850;color:#66817e}
+.island-booking .stay-search-fields input[type="date"],.island-booking .stay-search-fields select{width:100%;display:block;min-height:31px;height:31px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;padding:0!important;margin:0!important;font-size:15px;color:#163f42;font-weight:750;line-height:1.2;cursor:pointer;min-width:0;max-width:100%}
+.island-booking .stay-search-fields input[type="date"]::-webkit-calendar-picker-indicator{opacity:.75;padding:3px;cursor:pointer}
+.island-booking .stay-submit{width:100%;min-height:78px;border-radius:16px!important;background:linear-gradient(120deg,#0b7975,#095d65)!important;border:0!important;display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:850;color:#fff;box-shadow:0 9px 22px rgba(11,99,102,.19);white-space:nowrap;padding:14px 19px}
+.island-booking .stay-submit:hover{background:linear-gradient(120deg,#10928a,#08666d)!important;box-shadow:0 12px 27px rgba(11,99,102,.25)}
+.island-arrow{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;background:rgba(255,255,255,.16);font-size:21px;font-weight:400}
+.island-booking-footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:16px;color:#6f8481;font-size:11px;font-weight:650}
+.island-tick{color:#19917d;font-weight:900;margin-right:5px}
+.island-nights{margin-left:auto;color:#287b75;background:#eaf8f1;border-radius:99px;padding:5px 10px;font-weight:800}
+@media(max-width:900px){
+ .island-booking{padding:24px 20px 18px}
+ .island-booking .stay-search-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .island-booking .stay-search-fields>label:last-of-type{grid-column:auto}
+ .island-booking .stay-submit{grid-column:auto}
+}
+@media(max-width:600px){
+ .stay-search-section{padding:0 12px;margin-top:-38px}
+ .island-booking{padding:20px 15px 17px;border-radius:20px}
+ .island-booking-kicker{font-size:9px;letter-spacing:.14em}
+ .island-booking-heading{display:block}
+ .island-booking-heading h2{font-size:23px}
+ .island-booking-heading p{font-size:12px}
+ .island-booking-location{display:none}
+ .island-booking-intro{margin-bottom:16px}
+ .island-booking .stay-search-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .island-booking .stay-search-fields>label{padding:9px 10px;min-height:70px;border-radius:12px}
+ .island-booking .stay-search-fields>label:nth-child(3){grid-column:1/-1}
+ .island-booking .stay-submit{grid-column:1/-1;min-height:53px;border-radius:12px!important}
+ .island-booking .stay-search-fields input[type="date"],.island-booking .stay-search-fields select{font-size:13px}
+ .island-booking-footer{gap:7px 14px;font-size:10px;margin-top:13px}
+ .island-nights{margin-left:0}
+}
+@media(max-width:370px){
+ .island-booking .stay-search-fields{grid-template-columns:1fr}
+ .island-booking .stay-search-fields>label:nth-child(3){grid-column:auto}
+ .island-booking .stay-submit{grid-column:auto}
+}
