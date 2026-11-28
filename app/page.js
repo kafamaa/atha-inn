@@ -131,8 +131,8 @@ export default async function Home() {
             <a className="btn hero-secondary" href={waLink(wa, `Hello ${name}, I would like to book a room.`)} target="_blank" rel="noopener">Chat with us ↗</a>
           </div>
         </div>
-        <div className="hero-search-wrap"><StaySearch /></div>
       </section>
+      <div className="stay-search-section"><StaySearch /></div>
 
       {info.welcome ? (
         <section className="section welcome">
