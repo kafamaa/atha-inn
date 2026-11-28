@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import PublicNav from '@/components/PublicNav';
+import StaySearch from '@/components/StaySearch';
 import Gallery from '@/components/Gallery';
 import { ATHA_CONTACT, ATHA_WHATSAPP, num, waLink } from '@/lib/util';
 
@@ -122,13 +123,15 @@ export default async function Home() {
       <section className="hero">
         {info.hero_url ? <img className="bg" src={info.hero_url} alt="" /> : <LagoonArt />}
         <div className="copy">
+          <span className="hero-pill"><span className="hero-pill-dot"></span> Discover authentic island living</span>
           <h1>{name}</h1>
           <p>{info.tagline || 'A calm island guesthouse in Kanditheemu'}{from ? ` · rooms from ${cur} ${num(from)} a night` : ''}</p>
           <div className="row">
-            <Link href="/book" className="btn coral">Check availability</Link>
-            <a className="btn" href={waLink(wa, `Hello ${name}, I would like to book a room.`)} target="_blank" rel="noopener">WhatsApp us</a>
+            <Link href="/#rooms" className="btn coral">Explore our rooms <span aria-hidden="true">↗</span></Link>
+            <a className="btn hero-secondary" href={waLink(wa, `Hello ${name}, I would like to book a room.`)} target="_blank" rel="noopener">Chat with us ↗</a>
           </div>
         </div>
+        <div className="hero-search-wrap"><StaySearch /></div>
       </section>
 
       {info.welcome ? (
@@ -139,7 +142,7 @@ export default async function Home() {
       ) : null}
 
       <section className="section" id="rooms" style={{ paddingTop: info.welcome ? 0 : undefined }}>
-        <h2>Rooms</h2>
+        <p className="discover-eyebrow">Find your comfortable corner</p><h2>Stay with us</h2>
         <p className="muted">Prices are per room, per night{rooms.length ? '' : ' — rooms will appear here soon'}.</p>
         <div className="rooms-grid">
           {rooms.map((r) => {
@@ -215,7 +218,7 @@ export default async function Home() {
 
       {gallery.length ? (
         <section className="section" id="gallery">
-          <h2>Gallery</h2>
+          <p className="discover-eyebrow">Moments from the island</p><h2>Life at ATHA INN</h2>
           <p className="muted">Photos and videos of {name} and Kanditheemu.</p>
           <Gallery items={gallery} />
         </section>
@@ -223,7 +226,7 @@ export default async function Home() {
 
       <div className="band-sand" id="contact">
         <section className="section">
-          <h2>Contact & location</h2>
+          <p className="discover-eyebrow">We are here to help</p><h2>Contact & location</h2>
           <div className="facts">
             <div className="fact"><b>Where</b>{info.address}{info.map_url ? <><br /><a href={info.map_url} target="_blank" rel="noopener">Open in Google Maps</a></> : null}</div>
             <div className="fact"><b>Call</b><a href="tel:+9609467278">{ATHA_CONTACT}</a></div>
