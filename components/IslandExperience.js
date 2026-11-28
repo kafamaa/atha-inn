@@ -1,12 +1,4 @@
-import Link from 'next/link';
-import { ATHA_CONTACT, ATHA_WHATSAPP, waLink } from '@/lib/util';
-
-const highlights = [
-  { icon: '📜', category: 'CULTURE', title: 'History & Thaana', description: 'Explore Kanditheemu’s connection to the early history of the Thaana script and the island’s living traditions.', tag: 'Heritage' },
-  { icon: '🌿', category: 'NATURE', title: 'Mangroves & greenery', description: 'Discover the natural landscapes of Thela Park, tree decks and shaded corners of the island.', tag: 'Nature' },
-  { icon: '🏖️', category: 'RELAX', title: 'Beaches & sea views', description: 'Enjoy peaceful coastlines and beautiful island scenery. Check local conditions before swimming.', tag: 'Coast' },
-  { icon: '☕', category: 'LOCAL LIFE', title: 'Food & hospitality', description: 'Visit island cafés and discover homemade food, local snacks and everyday Maldivian life.', tag: 'Taste' },
-];
+import { ATHA_WHATSAPP, waLink } from '@/lib/util';
 
 const itinerary = [
   { label: 'MORNING', time: '01', name: 'Discover island heritage', detail: 'Begin with Kandisaaru and the story of Kanditheemu’s cultural heritage.' },
@@ -38,31 +30,6 @@ export function IslandIntroduction() {
 export function IslandExperience() {
   return (
     <>
-      <section className="island-visual-band" aria-labelledby="island-highlights-heading">
-        <div className="section">
-          <div className="island-visual-head">
-            <div><p className="island-kicker">EXPLORE BEYOND YOUR ROOM</p><h2 id="island-highlights-heading">Get to know <em>Kanditheemu.</em></h2></div>
-            <p>From the island’s unique history to its natural coastline, there is something worth discovering in every direction.</p>
-          </div>
-          <div className="island-feature-grid">
-            {highlights.map((item, index) => (
-              <article className={`island-feature island-feature-${index+1}`} key={item.title}>
-                <div className="island-feature-top"><span>{item.category}</span><span aria-hidden="true">{item.icon}</span></div>
-                <div className="island-feature-bottom">
-                  <span className="island-feature-tag">{item.tag}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="island-visual-action">
-            <a href="#discover" className="btn pri">Explore island places <span aria-hidden="true">→</span></a>
-            <a href="https://guide.visitkanditheemu.com/" target="_blank" rel="noopener noreferrer" className="btn">Local island guide ↗</a>
-          </div>
-        </div>
-      </section>
-
       <section className="section island-day-section" aria-labelledby="island-day-heading">
         <div className="island-day-header">
           <div><p className="island-kicker">SLOW DOWN & EXPLORE</p><h2 id="island-day-heading">One lovely day on <em>the island.</em></h2></div>
