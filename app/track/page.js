@@ -36,9 +36,23 @@ function Tracker() {
   }, [status?.status, ref, phone]);
   async function check(e) {
     e.preventDefault(); setBusy(true); setError(''); setStatus(null);
-    const { data, error: err } = await supabase.rpc('track_booking', { booking_id: ref.trim(), guest_phone: phone.trim() });
+    const id = ref.trim();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      setBusy(false);
+      return setError('Enter the full booking reference from your request confirmation (including the hyphens). The first 8 characters alone are not enough.');
+    }
+    const { data, error: err } = await supabase.rpc('track_booking', { booking_id: id, guest_phone: phone.trim() });
     setBusy(false);
-    if (err || !data || !(Array.isArray(data) ? data.length : Object.keys(data).length)) return setError('We could not find a request with that booking reference and phone number. Check both details or contact ATHA INN.');
+    if (err) {
+      console.error('Booking tracking error:', err);
+      if (err.code === 'PGRST202' || /could not find the function|schema cache/i.test(err.message || '')) {
+        return setError('Booking tracking is not set up in Supabase yet. ATHA INN staff must run the booking-progress database upgrade.');
+      }
+      return setError('Could not check booking status right now. Please contact ATHA INN or try again later.');
+    }
+    if (!data || !(Array.isArray(data) ? data.length : Object.keys(data).length)) {
+      return setError('No matching booking was found. Use the full reference and the same phone number you entered during booking.');
+    }
     setStatus(Array.isArray(data) ? data[0] : data);
     setLastUpdated(new Date().toLocaleTimeString());
   }
