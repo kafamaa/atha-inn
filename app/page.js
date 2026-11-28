@@ -67,13 +67,26 @@ const ISLAND_GUIDE = [
 
 const GUIDE_GROUPS = [
   { id: 'sights', title: 'Things to see & do', intro: 'Nature, viewpoints, heritage and island experiences.' },
-  { id: 'food', title: 'Restaurants & cafés', intro: 'Local places to eat and relax.' },
+  { id: 'food', title: 'Food & cafés', intro: 'Restaurants, cafés, homemade food and local snacks.' },
   { id: 'rides', title: 'Buggy & taxi', intro: 'Contact a local driver to arrange an island ride.' },
-  { id: 'essentials', title: 'Food, rentals & useful services', intro: 'Helpful contacts for your stay.' },
+  { id: 'essentials', title: 'Other local services', intro: 'Watersports, shopping, sea transport and practical services.' },
 ];
 
 function IslandGuide({ items }) {
-  const entries = Array.isArray(items) ? items.filter((x) => x && x.name && x.type && x.published !== false) : ISLAND_GUIDE;
+  // Presentation-only cleanup: keep the editable Supabase guide unchanged.
+  // Move homemade food providers to Food & cafés and show each name once.
+  const source = Array.isArray(items) ? items : ISLAND_GUIDE;
+  const seen = new Set();
+  const entries = source.filter((x) => x && x.name && x.type && x.published !== false).map((x) => {
+    const name = x.name.trim().toLocaleLowerCase('en');
+    const foodProvider = ['line breeze', 'little bites'].includes(name);
+    return foodProvider ? { ...x, type: 'food' } : x;
+  }).filter((x) => {
+    const key = x.name.trim().toLocaleLowerCase('en');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   return (
     <div className="band-sand" id="discover">
       <section className="section">
@@ -103,7 +116,7 @@ function IslandGuide({ items }) {
             </div>
           ) : null;
         })}
-        <p className="small muted discover-note">Listed contacts are from public island guides. Please confirm operating hours, prices, safety and availability directly with each provider. Services are independently operated unless stated otherwise.</p>
+        <p className="small muted discover-note">Contacts are taken from local island listings and have not all been independently verified. Some businesses may share a contact number. Please confirm operating hours, rates, safety and availability directly. Services are independently operated unless stated otherwise.</p>
       </section>
     </div>
   );
