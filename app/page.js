@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import PublicNav from '@/components/PublicNav';
 import StaySearch from '@/components/StaySearch';
+import { IslandIntroduction, IslandExperience } from '@/components/IslandExperience';
 import Gallery from '@/components/Gallery';
 import { ATHA_CONTACT, ATHA_WHATSAPP, num, waLink } from '@/lib/util';
 
@@ -133,6 +134,7 @@ export default async function Home() {
         </div>
       </section>
       <div className="stay-search-section"><StaySearch /></div>
+      <IslandIntroduction />
 
       {info.welcome ? (
         <section className="section welcome">
@@ -213,6 +215,8 @@ export default async function Home() {
           </section>
         </div>
       ) : null}
+
+      <IslandExperience />
 
       <IslandGuide items={info.island_guide} />
 
