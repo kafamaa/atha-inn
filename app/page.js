@@ -148,6 +148,8 @@ export default async function Home() {
       </section>
       <div className="stay-search-section"><StaySearch /></div>
       <IslandIntroduction />
+      <IslandGuide items={info.island_guide} />
+      <IslandExperience />
 
       {info.welcome ? (
         <section className="section welcome">
@@ -229,9 +231,6 @@ export default async function Home() {
         </div>
       ) : null}
 
-      <IslandExperience />
-
-      <IslandGuide items={info.island_guide} />
 
       {gallery.length ? (
         <section className="section" id="gallery">
