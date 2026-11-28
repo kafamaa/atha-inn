@@ -592,3 +592,15 @@ html{scroll-padding-top:96px}
 .island-day-item{min-height:auto}
 }
 @media(prefers-reduced-motion:reduce){.island-feature,.discover-card{transition:none!important}.island-feature:hover,.discover-card:hover{transform:none!important}}
+
+
+/* Keep the island story, practical directory and sample itinerary together */
+.island-introduction{padding-bottom:clamp(20px,3vw,38px)!important}
+.island-introduction+.band-sand#discover{background:linear-gradient(180deg,#f7faf8 0%,#edf7f3 100%)}
+.island-introduction+.band-sand#discover>.section{padding-top:clamp(22px,3vw,40px)}
+#discover .discover-heading{align-items:end}
+#discover .discover-group{scroll-margin-top:105px}
+#discover .discover-jumps{position:relative;gap:9px}
+#discover .discover-jumps a{transition:background .2s ease,transform .2s ease}
+#discover .discover-jumps a:hover{transform:translateY(-2px)}
+#discover+.island-day-section{padding-top:clamp(45px,6vw,75px)}
