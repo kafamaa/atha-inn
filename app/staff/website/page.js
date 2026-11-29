@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useStaff } from '@/lib/staffContext';
+import StaffPageIntro from '@/components/StaffPageIntro';
 import { ATHA_CONTACT, ATHA_WHATSAPP, money, resizeImage } from '@/lib/util';
 
 const MAX_VIDEO_MB = 50;
@@ -148,7 +149,7 @@ function Gallery() {
         <h2 style={{ margin: 0 }}>Photo & video gallery</h2>
         <label className="btn coral" style={{ color: '#fff' }}>{busy || '+ Upload photos / videos'}<input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden onChange={add} disabled={!!busy} /></label>
       </div>
-      <p className="small muted" style={{ marginTop: 0 }}>Only items marked Published appear on the website. Videos up to {MAX_VIDEO_MB} MB (MP4 works best).</p>
+      <p className="small muted" style={{ marginTop: 0 }}>Only Published items appear in the homepage slideshow. Change Order to control slide sequence; lower numbers appear first. Videos up to {MAX_VIDEO_MB} MB (MP4 works best).</p>
       {gallery.length ? (
         <div className="gal-admin">
           {gallery.map((g) => (
@@ -178,9 +179,9 @@ function Gallery() {
 
 const GUIDE_CATEGORIES = [
   ['sights', 'Things to do'],
-  ['food', 'Restaurants & cafés'],
+  ['food', 'Food & cafés'],
   ['rides', 'Buggy & taxi'],
-  ['essentials', 'Food, rentals & services'],
+  ['essentials', 'Other local services'],
 ];
 
 function IslandGuideEditor() {
@@ -263,14 +264,14 @@ function IslandGuideEditor() {
 export default function Website() {
   const [tab, setTab] = useState('home');
   useEffect(() => { const t = new URLSearchParams(window.location.search).get('tab'); if (t) setTab(t); }, []);
-  const tabs = [['home', 'Homepage'], ['rooms', 'Rooms'], ['gallery', 'Gallery'], ['island', 'Island guide'], ['info', 'Guesthouse & kitchen'], ['contact', 'Contact & location']];
+  const tabs = [['home', 'Homepage'], ['rooms', 'Rooms'], ['gallery', 'Slideshow gallery'], ['island', 'Island guide'], ['info', 'About & kitchen'], ['contact', 'Contact']];
   return (
     <>
-      <div className="pagehead">
-        <h1>Website & Gallery</h1>
-        <a className="btn" href="/" target="_blank" rel="noopener">View website</a>
-      </div>
-      <div className="seg" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
+      <StaffPageIntro eyebrow="YOUR PUBLIC WEBSITE" title="Keep ATHA INN looking its best" description="Make changes to rooms, pictures, island attractions and guest information — all from one place."
+        tips={['Use Homepage for the logo, cover image and welcome message.', 'Use Rooms to update your nightly prices and amenities.', 'Gallery controls the public slideshow; mark items Published and set their order.', 'Use Island guide to add or edit local places and service contacts, then save your changes.']}>
+        <a className="btn pri" href="/" target="_blank" rel="noopener noreferrer">↗ Preview website</a>
+      </StaffPageIntro>
+      <div className="seg staff-module-tabs" role="group" aria-label="Website editing sections" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
       {tab === 'home' ? <Homepage /> : tab === 'rooms' ? <Rooms /> : tab === 'gallery' ? <Gallery /> : tab === 'island' ? <IslandGuideEditor /> : tab === 'info' ? (
         <SettingsForm fields={[
           ['about', 'About the guesthouse', 'area', 'Who you are, what guests love about staying with you'],
