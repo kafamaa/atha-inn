@@ -17,6 +17,7 @@ export default function StaffProvider({ children }) {
   const [profileError, setProfileError] = useState('');
   const [data, setData] = useState(EMPTY);
   const [loaded, setLoaded] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [msg, setMsg] = useState('');
   const [stack, setStack] = useState([]);
   const timer = useRef(null);
@@ -96,6 +97,12 @@ export default function StaffProvider({ children }) {
     return () => { active = false; clearInterval(poll); };
   }, [profile, loaded, reload, toast]);
 
+  const refreshNow = useCallback(async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    try { await reload(); } finally { setRefreshing(false); }
+  }, [refreshing, reload]);
+
   // run a Supabase call: shows errors, reloads data, returns data (or null on error)
   const run = useCallback(async (promise, ok) => {
     const { data: d, error } = await promise;
@@ -173,7 +180,7 @@ export default function StaffProvider({ children }) {
         <div className="staff-section-head">
           <div><p className="staff-eyebrow">ATHA INN · OPERATIONS</p><h1>{activeTitle}</h1></div>
           <div className="staff-section-actions">
-            <button type="button" className="btn staff-refresh" onClick={() => reload()} title="Refresh data">↻ <span>Refresh</span></button>
+            <button type="button" className="btn staff-refresh" onClick={refreshNow} disabled={refreshing} aria-busy={refreshing} title="Refresh data"><span className={refreshing ? "staff-spin" : ""} aria-hidden="true">↻</span> <span>{refreshing ? "Refreshing…" : "Refresh"}</span></button>
             <button type="button" className="btn pri" onClick={() => open('bookingForm')}>+ New booking</button>
           </div>
         </div>
