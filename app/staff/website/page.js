@@ -263,15 +263,31 @@ function IslandGuideEditor() {
 
 export default function Website() {
   const [tab, setTab] = useState('home');
-  useEffect(() => { const t = new URLSearchParams(window.location.search).get('tab'); if (t) setTab(t); }, []);
   const tabs = [['home', 'Homepage'], ['rooms', 'Rooms'], ['gallery', 'Slideshow gallery'], ['island', 'Island guide'], ['info', 'About & kitchen'], ['contact', 'Contact']];
+  useEffect(() => {
+    const apply = () => {
+      const t = new URLSearchParams(window.location.search).get('tab');
+      setTab(tabs.some(([key]) => key === t) ? t : 'home');
+    };
+    apply();
+    window.addEventListener('popstate', apply);
+    return () => window.removeEventListener('popstate', apply);
+  // Tabs are a stable static list.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  function changeTab(next) {
+    setTab(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', next);
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  }
   return (
     <>
       <StaffPageIntro eyebrow="YOUR PUBLIC WEBSITE" title="Keep ATHA INN looking its best" description="Make changes to rooms, pictures, island attractions and guest information — all from one place."
         tips={['Use Homepage for the logo, cover image and welcome message.', 'Use Rooms to update your nightly prices and amenities.', 'Gallery controls the public slideshow; mark items Published and set their order.', 'Use Island guide to add or edit local places and service contacts, then save your changes.']}>
         <a className="btn pri" href="/" target="_blank" rel="noopener noreferrer">↗ Preview website</a>
       </StaffPageIntro>
-      <div className="seg staff-module-tabs" role="group" aria-label="Website editing sections" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
+      <div className="seg staff-module-tabs" role="group" aria-label="Website editing sections" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} aria-pressed={tab === k} type="button" onClick={() => changeTab(k)}>{l}</button>)}</div>
       {tab === 'home' ? <Homepage /> : tab === 'rooms' ? <Rooms /> : tab === 'gallery' ? <Gallery /> : tab === 'island' ? <IslandGuideEditor /> : tab === 'info' ? (
         <SettingsForm fields={[
           ['about', 'About the guesthouse', 'area', 'Who you are, what guests love about staying with you'],
