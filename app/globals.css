@@ -775,3 +775,76 @@ body:has(.staff-top){background:#f4f8f7;color:#18383d}
 
 /* Keep essential account controls visible on mobile */
 @media(max-width:760px){.staff-top .staff-logout{display:inline-flex;min-width:42px;justify-content:center;font-size:20px}.staff-top .staff-logout span{display:none}.staff-top .staff-site-link{font-size:20px}}
+
+
+/* ATHA INN all-staff-page design refresh · sections, filters, dialogs & printing */
+.staff-page-intro{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 25px;background:linear-gradient(110deg,#fff,#f4fbf8);border:1px solid #d9e9e2;border-radius:22px;padding:clamp(19px,2.6vw,28px);margin:0 0 18px;box-shadow:0 9px 30px rgba(11,72,66,.035)}
+.staff-page-intro-copy{flex:1;min-width:min(280px,100%)}
+.staff-page-intro-kicker{font-size:10px;letter-spacing:.18em;color:#14897d;font-weight:850;display:block;margin-bottom:8px}
+.staff-page-intro h2{font-size:clamp(21px,2.6vw,29px);font-weight:850;line-height:1.15;color:#153f42;letter-spacing:-.045em;margin:0 0 8px}
+.staff-page-intro p{font-size:13px;color:#6d827e;line-height:1.65;margin:0;max-width:620px}
+.staff-page-intro-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.staff-page-intro-actions .btn{white-space:nowrap;min-height:42px}
+.staff-tips-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid #cde4dc;background:#eaf7f1;color:#126e64;border-radius:12px;min-height:42px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.staff-tips-toggle span{background:#d4eee3;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:12px}
+.staff-page-tips{flex-basis:100%;padding:16px 18px;background:#f4faf7;border:1px solid #e0efea;border-radius:15px;font-size:13px;color:#3d615c}
+.staff-page-tips strong{font-size:13px}
+.staff-page-tips ul{padding-left:19px;margin:9px 0 0;display:grid;gap:5px}
+.staff-module-mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.staff-module-mini-stats>div{display:flex;flex-direction:column;gap:5px;background:#fff;padding:19px 20px;border-radius:17px;border:1px solid #e0ece8;box-shadow:0 9px 26px rgba(15,65,61,.035)}
+.staff-module-mini-stats strong{font-size:26px;line-height:1.2;color:#0e746c;letter-spacing:-.055em}
+.staff-module-mini-stats span{font-size:12px;color:#728884;font-weight:700}
+.staff-module-tabs{background:#edf4f1;border:1px solid #e0ebe6;padding:6px!important;border-radius:16px;gap:6px;display:flex;scrollbar-width:thin}
+.staff-module-tabs button{border-color:transparent!important;background:transparent!important;border-radius:11px!important;font-size:13px;min-height:42px!important;padding:8px 14px!important}
+.staff-module-tabs button.on{background:#fff!important;color:#0a6d65!important;box-shadow:0 3px 12px rgba(11,70,67,.09);font-weight:850}
+.staff-main-modern input[type=search]{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%2388a9a3' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E") no-repeat 14px center;background-size:17px;padding-left:43px;min-height:48px}
+.staff-main-modern .scroll{scrollbar-width:thin;scrollbar-color:#b7d7cf transparent}
+.staff-main-modern .cal th{background:#f5faf8;border-radius:8px;min-height:36px;padding:10px 7px}
+.staff-main-modern .cal th.today{background:#d9f2e9;color:#086f63}
+.staff-main-modern .cal td{height:48px;min-width:48px}
+.staff-main-modern .cal .free{border-radius:10px;border-color:#d7e6e0}
+.staff-main-modern .cal .free:hover{background:#dff7ef;border-color:#4fb59d}
+.staff-main-modern .daytable th{background:#f4faf7;position:sticky;top:0;color:#3b6962;font-size:12px}
+.staff-main-modern .daytable th,.staff-main-modern .daytable td{padding:12px}
+.staff-main-modern .daytable tbody tr:hover{background:#f8fbfa}
+.staff-main-modern .gal-admin{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:15px}
+.staff-main-modern .gal-admin .g{border-radius:18px;background:#fff;border-color:#dce9e4;box-shadow:0 8px 24px rgba(12,70,65,.055)}
+.staff-main-modern .gal-admin .g img,.staff-main-modern .gal-admin .g video{aspect-ratio:4/3;background:#e9f3ee}
+.staff-main-modern .gal-admin .g .bd{padding:12px;gap:9px}
+.staff-main-modern .gal-admin .g .bd .btn{font-size:12px}
+.staff-main-modern .island-photo-editor{border-radius:16px;overflow:hidden}
+.staff-main-modern .pagehead{gap:14px}
+.staff-main-modern .pagehead h1{font-size:21px;color:#234d4b}
+.staff-billing-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.staff-billing-kpis .kpi{min-height:108px;padding:20px}
+.staff-billing-kpis .kpi b{font-size:clamp(24px,3vw,34px);white-space:normal;overflow-wrap:anywhere}
+.staff-finance-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.staff-period-picker{padding:12px 16px;background:#fff;border:1px solid #e0ebe7;border-radius:15px;gap:10px}
+.staff-period-picker input[type=month]{background:#f8fbfa;max-width:190px}
+.staff-filter-label{color:#4a736c;font-size:12px;font-weight:850;margin-right:auto}
+.staff-settings-form>h2{display:flex;align-items:center;gap:11px;font-size:19px!important;letter-spacing:-.035em}
+.staff-settings-subtitle{margin-top:30px!important;padding-top:25px;border-top:1px solid #e3eee9}
+.staff-form-section-icon{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#e4f5ed;color:#0b786b;font-size:11px;font-weight:900;flex-shrink:0}
+.staff-settings-form .fg{gap:16px 14px}
+.staff-settings-form .fg label{font-size:12px;font-weight:750;color:#50706a}
+.staff-settings-form input,.staff-settings-form select,.staff-settings-form textarea{margin-top:7px}
+.staff-sheet-overlay{z-index:80;background:rgba(8,40,44,.58);backdrop-filter:blur(5px);padding:14px}
+.staff-sheet-card{border-radius:25px 25px 0 0;background:#f9fcfa;box-shadow:0 35px 80px rgba(0,0,0,.2);padding:0 20px 22px;max-height:92dvh;overscroll-behavior:contain}
+.staff-sheet-header{background:#f9fcfa;padding:20px 0 14px;border-bottom:1px solid #e2eee8;margin-bottom:17px}
+.staff-sheet-title-wrap{display:flex;flex-direction:column;gap:4px}
+.staff-sheet-kicker{font-size:10px;letter-spacing:.15em;font-weight:850;color:#0e8b7b}
+.staff-sheet-title-wrap h2{font-size:clamp(20px,3vw,26px);line-height:1.2;color:#1b4547;letter-spacing:-.045em}
+.staff-sheet-close{background:#e7f2ed!important;color:#1a6159!important;border-radius:12px!important;width:40px;height:40px}
+.staff-sheet-content input,.staff-sheet-content select,.staff-sheet-content textarea{background:white;border-radius:12px;border-color:#dce9e3;min-height:45px}
+.staff-sheet-content .fg{gap:15px}
+.staff-sheet-content label{font-size:12px;font-weight:750;color:#50746c}
+.staff-sheet-content .actions{gap:9px;padding-top:13px;border-top:1px solid #e6eee9;margin-top:20px}
+.staff-sheet-content .actions .btn{min-height:42px}
+.staff-sheet-content .paper{border-color:#dce9e3}
+.staff-print-toolbar{background:#f2faf6;padding:12px 16px;border-radius:14px;border:1px solid #dcebe5;justify-content:center}
+.staff-print-document{border-radius:16px;box-shadow:0 17px 45px rgba(10,64,66,.1)}
+@media(min-width:760px){.staff-sheet-overlay{align-items:center}.staff-sheet-card{border-radius:25px;width:min(760px,100%)}}
+@media(max-width:950px){.staff-finance-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.staff-module-mini-stats{gap:8px}.staff-module-mini-stats>div{padding:14px 12px}.staff-module-mini-stats strong{font-size:22px}.staff-module-mini-stats span{font-size:10px}.staff-finance-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.staff-page-intro{padding:19px 16px}.staff-page-intro-actions{justify-content:flex-start;width:100%}.staff-sheet-overlay{padding:0}.staff-sheet-card{width:100%;max-height:94dvh}.staff-main-modern .daytable{min-width:590px}.staff-main-modern .gal-admin{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(max-width:420px){.staff-page-intro-actions .btn{font-size:12px;padding:8px 12px}.staff-module-mini-stats>div{padding:11px 9px}.staff-main-modern .gal-admin{grid-template-columns:1fr}.staff-sheet-card{padding:0 14px 20px}.staff-page-intro-actions{gap:6px}}
+@media print{.staff-print-toolbar,.staff-top,.staff-mobile-nav,.staff-section-head,.staff-page-intro,.staff-main-modern>.fab{display:none!important}.staff-print-document{border:0!important;box-shadow:none!important;border-radius:0!important}.staff-main-modern{max-width:none;padding:0!important}.staff-main-modern .card{box-shadow:none}}
