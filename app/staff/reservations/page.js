@@ -95,10 +95,20 @@ export default function Reservations() {
   const res = reservations(bookings);
   const req = res.filter((b) => b.status === 'request');
   useEffect(() => {
-    const t = new URLSearchParams(window.location.search).get('tab');
-    if (t) setTab(t); else if (req.length) setTab('requests');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const apply = () => {
+      const chosen = new URLSearchParams(window.location.search).get('tab');
+      setTab(['requests', 'list', 'cal', 'rooms'].includes(chosen) ? chosen : 'list');
+    };
+    apply();
+    window.addEventListener('popstate', apply);
+    return () => window.removeEventListener('popstate', apply);
   }, []);
+  function changeTab(next) {
+    setTab(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', next);
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  }
   const t = today();
   let L = res.filter((b) => {
     if (f === 'upcoming') return b.status === 'booked';
@@ -121,7 +131,7 @@ export default function Reservations() {
         <div><strong>{res.filter((b) => b.status === 'booked').length}</strong><span>Confirmed reservations</span></div>
         <div><strong>{res.filter((b) => b.status === 'in').length}</strong><span>Currently checked in</span></div>
       </div>
-      <div className="seg staff-module-tabs" role="group" aria-label="Reservation views" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
+      <div className="seg staff-module-tabs" role="group" aria-label="Reservation views" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} aria-pressed={tab === k} type="button" onClick={() => changeTab(k)}>{l}</button>)}</div>
       {tab === 'cal' ? <Calendar /> : tab === 'rooms' ? <RoomsOn /> : tab === 'requests' ? (
         <div className="card">
           <p className="muted" style={{ marginTop: 0 }}>Booking requests from your website, newest first. Open one to confirm it and assign rooms.</p>
@@ -133,7 +143,7 @@ export default function Reservations() {
         <div className="card">
           <input type="search" placeholder="Search by guest name, phone or email…" aria-label="Search reservations" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 10 }} />
           <div className="seg" style={{ marginBottom: 6 }}>
-            {[['upcoming', 'Confirmed'], ['in', 'Checked in'], ['out', 'Checked out'], ['cancel', 'Cancelled'], ['all', 'All']].map(([k, l]) => <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{l}</button>)}
+            {[['upcoming', 'Confirmed'], ['in', 'Checked in'], ['out', 'Checked out'], ['cancel', 'Cancelled'], ['all', 'All']].map(([k, l]) => <button key={k} className={f === k ? 'on' : ''} aria-pressed={f === k} type="button" onClick={() => setF(k)}>{l}</button>)}
           </div>
           {L.length ? <div className="list">{L.map((b) => <BookingItem key={b.id} b={b} tag={b.status === 'booked' && b.check_in === t ? 'Arriving today' : undefined} />)}</div> : <div className="empty">No reservations here</div>}
         </div>
