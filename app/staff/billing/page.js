@@ -37,12 +37,12 @@ export default function Billing() {
       </div>
       <div className="card">
         <div className="seg staff-module-tabs" role="group" aria-label="Billing document types" style={{ marginBottom: 10 }}>
-          {[['invoice', 'Invoices'], ['quote', 'Quotations'], ['receipt', 'Receipts']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+          {[['invoice', 'Invoices'], ['quote', 'Quotations'], ['receipt', 'Receipts']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} aria-pressed={tab === k} type="button" onClick={() => setTab(k)}>{l}</button>)}
         </div>
         <input type="search" placeholder="Find a guest or document number…" aria-label="Search billing documents" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 10 }} />
         {tab === 'invoice' ? (
           <div className="seg" style={{ marginBottom: 6 }}>
-            {['all', 'Unpaid', 'Partially paid', 'Paid'].map((k) => <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{k === 'all' ? 'All' : k}</button>)}
+            {['all', 'Unpaid', 'Partially paid', 'Paid'].map((k) => <button key={k} className={f === k ? 'on' : ''} aria-pressed={f === k} type="button" onClick={() => setF(k)}>{k === 'all' ? 'All' : k}</button>)}
           </div>
         ) : null}
         {L.length ? <div className="list">{tab === 'receipt' ? L.map((t) => <ReceiptItem key={t.id} t={t} />) : L.map((b) => <BillItem key={b.id} b={b} />)}</div>
