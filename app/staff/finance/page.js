@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useStaff } from '@/lib/staffContext';
+import StaffPageIntro from '@/components/StaffPageIntro';
 import { BillItem, BookingItem, reservations, resCharge, resPaid } from '@/components/Sheets';
 import { billState, calc, conv, dS, downloadFile, money, num, paidOf, r2, today } from '@/lib/util';
 import { csv, monthLabel, monthReport, shiftMonth } from '@/lib/report';
@@ -36,26 +37,25 @@ export default function Finance() {
   const txList = R.tx.filter((x) => tf === 'all' || x.type === tf).sort((a, b) => b.date.localeCompare(a.date) || String(b.created_at).localeCompare(String(a.created_at)));
   return (
     <>
-      <div className="pagehead">
-        <h1>Finance & Reports</h1>
-        <div className="row">
-          <button className="btn" onClick={() => open('txnForm', { type: 'in' })}>+ Income</button>
-          <button className="btn coral" onClick={() => open('txnForm', { type: 'out' })}>+ Expense</button>
-        </div>
-      </div>
-      <div className="row" style={{ marginBottom: 12 }}>
+      <StaffPageIntro eyebrow="MONEY & PERFORMANCE" title="Understand your guesthouse finances" description="Follow income, expenses, unpaid balances and occupancy. Choose a month to compare your results."
+        tips={['Record payments under Income and bills or operating costs under Expenses.', 'Use Unpaid to find invoices and stays with outstanding balances.', 'Export reports to CSV or open the printable monthly report when needed.']}>
+        <button className="btn" type="button" onClick={() => open('txnForm', { type: 'in' })}>+ Income</button>
+        <button className="btn coral" type="button" onClick={() => open('txnForm', { type: 'out' })}>+ Expense</button>
+      </StaffPageIntro>
+      <div className="row staff-period-picker" style={{ marginBottom: 12 }}>
+        <span className="staff-filter-label">Reporting month</span>
         <button className="btn sm" onClick={() => setM(shiftMonth(m, -1))} aria-label="Previous month">‹</button>
         <input type="month" value={m} onChange={(e) => e.target.value && setM(e.target.value)} style={{ maxWidth: 190 }} aria-label="Month" />
         <button className="btn sm" onClick={() => setM(shiftMonth(m, 1))} aria-label="Next month">›</button>
       </div>
-      <div className="kpis">
+      <div className="kpis staff-finance-kpis">
         <div className="kpi"><b className="in">{money(R.inc, cur)}</b><span>Income · {monthLabel(m)}</span></div>
         <div className="kpi"><b className="out">{money(R.exp, cur)}</b><span>Expenses</span></div>
         <div className="kpi"><b>{money(R.bal, cur)}</b><span>Balance (income − expenses)</span></div>
         <div className="kpi"><b>{R.occ.pct}%</b><span>Occupancy · {R.occ.sold}/{R.occ.avail} room-nights</span></div>
         <div className="kpi"><b className={unpaidTotal ? 'out' : ''}>{money(unpaidTotal, cur)}</b><span>Unpaid invoice balances</span></div>
       </div>
-      <div className="seg" style={{ marginBottom: 12 }}>
+      <div className="seg staff-module-tabs" role="group" aria-label="Finance views" style={{ marginBottom: 12 }}>
         {[['overview', 'Summary'], ['daily', 'Daily'], ['tx', 'Transactions'], ['unpaid', 'Unpaid'], ['export', 'Export']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
       </div>
 
