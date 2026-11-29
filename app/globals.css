@@ -873,3 +873,40 @@ body:has(.staff-top){background:#f4f8f7;color:#18383d}
 .staff-login-fields>p:last-child{font-size:12px;color:#708781;margin:0;line-height:1.6}
 @media(max-width:800px){.staff-login-shell{grid-template-columns:1fr;max-width:480px;gap:25px}.staff-login-brand h1{font-size:37px}.staff-login-brand p{font-size:14px;margin-bottom:14px}.staff-login-badge{margin-bottom:13px}.staff-login-card{border-radius:21px}.staff-login{align-items:start}}
 @media print{.staff-login{display:none}}
+
+
+/* Interactive and responsive staff/Admin buttons — usable on every device */
+.staff-main-modern button,.staff-main-modern .btn,.staff-top button,.staff-top a,.staff-mobile-nav a,.staff-page-intro button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.staff-main-modern button,.staff-page-intro button,.staff-top button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+.staff-main-modern button:active:not(:disabled),.staff-page-intro button:active:not(:disabled),.staff-top button:active:not(:disabled){transform:scale(.98)}
+.staff-main-modern button:disabled,.staff-main-modern .btn:disabled,.staff-page-intro button:disabled,.staff-top button:disabled{opacity:.48;cursor:not-allowed;box-shadow:none!important;transform:none!important}
+.staff-main-modern button[aria-pressed=true],.staff-main-modern button[aria-current=page]{font-weight:850}
+.staff-main-modern .seg button:focus-visible,.staff-main-modern button:focus-visible,.staff-page-intro button:focus-visible,.staff-mobile-nav a:focus-visible{outline:3px solid #18a99d;outline-offset:3px}
+.staff-main-modern .staff-module-tabs button[aria-pressed=true]{background:#fff!important;color:#086f65!important;box-shadow:0 2px 10px rgba(12,86,77,.12)}
+.staff-main-modern .seg:not(.staff-module-tabs) button[aria-pressed=true]{background:#0d766e;color:#fff;border-color:#0d766e}
+.staff-main-modern button[aria-busy=true]{cursor:progress;pointer-events:none}
+.staff-spin{display:inline-block;animation:staff-button-spin .85s linear infinite}
+@keyframes staff-button-spin{to{transform:rotate(360deg)}}
+.staff-main-modern .pagehead .row,.staff-page-intro-actions,.staff-main-modern .actions{max-width:100%}
+.staff-main-modern .pagehead .row>.btn,.staff-page-intro-actions>.btn,.staff-main-modern .actions>.btn{white-space:normal;text-align:center;overflow-wrap:anywhere}
+.staff-main-modern .seg{max-width:100%;overscroll-behavior-x:contain}
+.staff-main-modern .seg button{flex-shrink:0}
+.staff-main-modern .staff-quick-actions button,.staff-main-modern .staff-quick-actions a{touch-action:manipulation}
+.staff-main-modern .item button,.staff-sheet-content button,.staff-main-modern .board button,.staff-main-modern .cal button{touch-action:manipulation}
+@media(max-width:600px){
+ .staff-section-actions{max-width:100%;flex-wrap:wrap}
+ .staff-section-actions>.btn{min-height:44px}
+ .staff-main-modern .pagehead .row{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .staff-main-modern .pagehead .row>.btn{width:100%;min-width:0}
+ .staff-page-intro-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ .staff-page-intro-actions>.btn,.staff-page-intro-actions>.staff-tips-toggle{width:100%;justify-content:center;min-width:0;min-height:44px;white-space:normal}
+ .staff-page-intro-actions>:only-child{grid-column:1/-1}
+ .staff-main-modern .staff-module-tabs{scroll-snap-type:x proximity}
+ .staff-main-modern .staff-module-tabs button{scroll-snap-align:start;min-height:44px!important}
+ .staff-main-modern .actions{display:flex;flex-wrap:wrap;gap:8px}
+ .staff-main-modern .actions>.btn{flex:1 1 138px;min-height:44px}
+ .staff-main-modern .cal .bk,.staff-main-modern .cal .free{min-height:40px}
+ .staff-mobile-nav a{min-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .staff-mobile-nav .staff-nav-label{text-overflow:ellipsis;max-width:100%;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.staff-spin{animation:none}.staff-main-modern button,.staff-top button,.staff-page-intro button{transition:none!important}}
