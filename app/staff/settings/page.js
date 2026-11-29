@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useStaff } from '@/lib/staffContext';
+import StaffPageIntro from '@/components/StaffPageIntro';
 import { resizeImage } from '@/lib/util';
 
 function Accounts() {
@@ -29,7 +30,7 @@ function Accounts() {
   }
   return (
     <div className="card">
-      <h2>Admin accounts</h2>
+      <h2><span className="staff-form-section-icon">04</span> Admin accounts</h2>
       <p className="small muted" style={{ marginTop: 0 }}>Every account (owner, reception, staff) has the same full access.</p>
       <div className="list">
         {staff.map((u) => (
@@ -37,7 +38,7 @@ function Accounts() {
             <div className="grow"><b>{u.name || u.email}</b><span className="small muted">{u.email}</span></div>
             {u.id === profile.id ? <span className="chip s-ready">You</span> : pw?.id === u.id ? (
               <form className="row" onSubmit={async (e) => { e.preventDefault(); if (await call('PATCH', { id: u.id, password: pw.value })) { toast('Password changed'); setPw(null); } }}>
-                <input type="text" minLength={8} required placeholder="New password (8+)" value={pw.value} onChange={(e) => setPw({ id: u.id, value: e.target.value })} style={{ width: 200 }} />
+                <input type="password" autoComplete="new-password" minLength={8} required placeholder="New password (8+)" value={pw.value} onChange={(e) => setPw({ id: u.id, value: e.target.value })} style={{ width: 200 }} />
                 <button className="btn sm pri" disabled={busy}>Save</button><button type="button" className="btn sm" onClick={() => setPw(null)}>Cancel</button>
               </form>
             ) : (
@@ -54,7 +55,7 @@ function Accounts() {
         <div className="fg">
           <label>Name<input name="name" required placeholder="Reception" /></label>
           <label>Email (used to log in)<input name="email" type="email" required /></label>
-          <label>Password (8+ characters)<input name="password" type="text" minLength={8} required /></label>
+          <label>Password (8+ characters)<input name="password" type="password" autoComplete="new-password" minLength={8} required /></label>
         </div>
         <div className="actions"><button className="btn pri" disabled={busy}>Create account</button></div>
       </form>
@@ -84,9 +85,10 @@ export default function Settings() {
   const field = (name, label, type = 'text', extra = {}) => <label key={name} className={extra.full ? 'full' : ''}>{label}<input name={name} type={type} step={type === 'number' ? 'any' : undefined} defaultValue={s[name] ?? ''} placeholder={extra.ph} /></label>;
   return (
     <>
-      <div className="pagehead"><h1>Settings</h1></div>
-      <form className="card" onSubmit={save} style={{ marginBottom: 14 }}>
-        <h2>Money & tax</h2>
+      <StaffPageIntro eyebrow="PREFERENCES & ACCESS" title="Set up your guesthouse" description="Manage financial settings, invoice numbering, document information and administrator access."
+        tips={['Check current tax rates before changing T-GST or Green Tax settings.', 'Invoice and receipt numbers continue automatically. Raise the next number only when needed.', 'Each Admin account currently has full access, so create accounts only for trusted people.']} />
+      <form className="card staff-settings-form" onSubmit={save} style={{ marginBottom: 14 }}>
+        <h2><span className="staff-form-section-icon">01</span> Money & tax</h2>
         <div className="fg">
           <label>Main currency<select name="base" defaultValue={s.base}><option>MVR</option><option>USD</option></select></label>
           {field('fx', 'MVR per 1 USD', 'number')}
@@ -95,14 +97,14 @@ export default function Settings() {
           {field('green_tax', 'Green tax per guest-night (USD)', 'number')}
           {field('tin', 'TIN / GST no. (shown on documents)')}
         </div>
-        <h2 style={{ marginTop: 18 }}>Document numbers</h2>
+        <h2 className="staff-settings-subtitle"><span className="staff-form-section-icon">02</span> Document numbers</h2>
         <div className="fg">
           {field('inv_pre', 'Invoice prefix')}{field('inv_next', 'Next invoice number', 'number')}
           {field('qt_pre', 'Quotation prefix')}{field('qt_next', 'Next quotation number', 'number')}
           {field('rc_pre', 'Receipt prefix')}{field('rc_next', 'Next receipt number', 'number')}
         </div>
         <p className="small muted">Numbers continue automatically (AT/2026/03, AT/2026/04…). Only raise “next number” to skip ahead.</p>
-        <h2 style={{ marginTop: 18 }}>On documents</h2>
+        <h2 className="staff-settings-subtitle"><span className="staff-form-section-icon">03</span> Document details</h2>
         <div className="fg">
           <label className="full">Payment details<textarea name="bank" defaultValue={s.bank || ''} /></label>
           {field('footer_q', 'Message on quotations', 'text', { full: true })}
