@@ -56,7 +56,7 @@ export default function Finance() {
         <div className="kpi"><b className={unpaidTotal ? 'out' : ''}>{money(unpaidTotal, cur)}</b><span>Unpaid invoice balances</span></div>
       </div>
       <div className="seg staff-module-tabs" role="group" aria-label="Finance views" style={{ marginBottom: 12 }}>
-        {[['overview', 'Summary'], ['daily', 'Daily'], ['tx', 'Transactions'], ['unpaid', 'Unpaid'], ['export', 'Export']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
+        {[['overview', 'Summary'], ['daily', 'Daily'], ['tx', 'Transactions'], ['unpaid', 'Unpaid'], ['export', 'Export']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} aria-pressed={tab === k} type="button" onClick={() => setTab(k)}>{l}</button>)}
       </div>
 
       {tab === 'overview' ? (
@@ -99,7 +99,7 @@ export default function Finance() {
         </div>
       ) : tab === 'tx' ? (
         <div className="card">
-          <div className="seg" style={{ marginBottom: 6 }}>{[['all', 'All'], ['in', 'Income'], ['out', 'Expenses']].map(([k, l]) => <button key={k} className={tf === k ? 'on' : ''} onClick={() => setTf(k)}>{l}</button>)}</div>
+          <div className="seg" style={{ marginBottom: 6 }}>{[['all', 'All'], ['in', 'Income'], ['out', 'Expenses']].map(([k, l]) => <button key={k} className={tf === k ? 'on' : ''} aria-pressed={tf === k} type="button" onClick={() => setTf(k)}>{l}</button>)}</div>
           {txList.length ? <div className="list">{txList.map((x) => (
             <button key={x.id} className="item" onClick={() => open('txnForm', { id: x.id })}>
               <div className="grow"><b>{x.cat}{x.payer ? ` · ${x.payer}` : ''}</b><span className="small muted">{dS(x.date)} · {x.method}{x.receipt_no ? ` · ${x.receipt_no}` : ''}{x.note ? ` · ${x.note}` : ''}</span></div>
