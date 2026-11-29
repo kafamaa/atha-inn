@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useStaff } from '@/lib/staffContext';
+import StaffPageIntro from '@/components/StaffPageIntro';
 import { BookingItem, reservations } from '@/components/Sheets';
 import { Legend } from '@/components/RoomBoard';
 import { BST, addD, dL, gid, nights, today } from '@/lib/util';
@@ -111,11 +112,16 @@ export default function Reservations() {
   const tabs = [['requests', `Requests${req.length ? ` (${req.length})` : ''}`], ['list', 'Reservations'], ['cal', 'Calendar'], ['rooms', 'Rooms']];
   return (
     <>
-      <div className="pagehead">
-        <h1>Reservations</h1>
-        <button className="btn coral" onClick={() => open('bookingForm')}>+ New reservation</button>
+      <StaffPageIntro eyebrow="GUESTS & ROOMS" title="Keep every stay organized" description="Requests, confirmed bookings, room availability and your calendar — all in one place."
+        tips={['Open Requests to review new website bookings and assign rooms.', 'Use Calendar to see bookings across the next two weeks and tap an empty date to add a reservation.', 'Use Rooms to check availability, cleaning and maintenance status.']}>
+        <button className="btn coral" type="button" onClick={() => open('bookingForm')}>+ Add reservation</button>
+      </StaffPageIntro>
+      <div className="staff-module-mini-stats">
+        <div><strong>{req.length}</strong><span>Awaiting review</span></div>
+        <div><strong>{res.filter((b) => b.status === 'booked').length}</strong><span>Confirmed reservations</span></div>
+        <div><strong>{res.filter((b) => b.status === 'in').length}</strong><span>Currently checked in</span></div>
       </div>
-      <div className="seg" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
+      <div className="seg staff-module-tabs" role="group" aria-label="Reservation views" style={{ marginBottom: 12 }}>{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
       {tab === 'cal' ? <Calendar /> : tab === 'rooms' ? <RoomsOn /> : tab === 'requests' ? (
         <div className="card">
           <p className="muted" style={{ marginTop: 0 }}>Booking requests from your website, newest first. Open one to confirm it and assign rooms.</p>
@@ -125,7 +131,7 @@ export default function Reservations() {
         </div>
       ) : (
         <div className="card">
-          <input type="search" placeholder="Search guest, phone, email" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 10 }} />
+          <input type="search" placeholder="Search by guest name, phone or email…" aria-label="Search reservations" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 10 }} />
           <div className="seg" style={{ marginBottom: 6 }}>
             {[['upcoming', 'Confirmed'], ['in', 'Checked in'], ['out', 'Checked out'], ['cancel', 'Cancelled'], ['all', 'All']].map(([k, l]) => <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{l}</button>)}
           </div>
