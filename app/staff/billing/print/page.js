@@ -30,11 +30,12 @@ function Print() {
   if (!paper) return <div className="empty">Document not found</div>;
   return (
     <>
-      <div className="row noprint" style={{ marginBottom: 12 }}>
+      <div className="row noprint staff-print-toolbar" style={{ marginBottom: 12 }}>
+        <a href="/staff/billing" className="btn">← Back to billing</a>
         <button className="btn pri" onClick={() => window.print()}>Print / Save as PDF</button>
         <span className="small muted">To get a PDF, choose “Save as PDF” as the printer.</span>
       </div>
-      <div className="paper" style={{ maxWidth: 800, margin: 'auto' }}>{paper}</div>
+      <div className="paper staff-print-document" style={{ maxWidth: 800, margin: 'auto' }}>{paper}</div>
     </>
   );
 }
