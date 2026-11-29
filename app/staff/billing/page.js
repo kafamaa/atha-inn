@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useStaff } from '@/lib/staffContext';
+import StaffPageIntro from '@/components/StaffPageIntro';
 import { BillItem, ReceiptItem } from '@/components/Sheets';
 import { billState, calc, conv, money, paidOf } from '@/lib/util';
 
@@ -24,23 +25,21 @@ export default function Billing() {
   }
   return (
     <>
-      <div className="pagehead">
-        <h1>Billing & Payments</h1>
-        <div className="row">
-          <button className="btn" onClick={() => open('billForm', { kind: 'quote' })}>+ Quotation</button>
-          <button className="btn" onClick={() => open('payment', { link: {}, kind: 'Full payment' })}>+ Receipt</button>
-          <button className="btn coral" onClick={() => open('billForm', { kind: 'invoice' })}>+ Invoice</button>
-        </div>
-      </div>
-      <div className="kpis">
+      <StaffPageIntro eyebrow="DOCUMENTS & PAYMENTS" title="Simple billing, all in one place" description="Create a quotation, issue an invoice and record payments without losing track of balances."
+        tips={['Start with a quotation when guests need a price before booking.', 'Create an invoice for the amount due, then record payments against it.', 'Receipts appear when a payment is recorded. Open any document to print or share it.']}>
+        <button className="btn" type="button" onClick={() => open('billForm', { kind: 'quote' })}>+ Quotation</button>
+        <button className="btn" type="button" onClick={() => open('payment', { link: {}, kind: 'Full payment' })}>+ Receipt</button>
+        <button className="btn coral" type="button" onClick={() => open('billForm', { kind: 'invoice' })}>+ Invoice</button>
+      </StaffPageIntro>
+      <div className="kpis staff-billing-kpis">
         <div className="kpi"><b>{unpaidN}</b><span>Invoices not fully paid</span></div>
         <div className="kpi"><b className={outstanding ? 'out' : ''}>{money(outstanding, cur)}</b><span>Remaining balances</span></div>
       </div>
       <div className="card">
-        <div className="seg" style={{ marginBottom: 10 }}>
+        <div className="seg staff-module-tabs" role="group" aria-label="Billing document types" style={{ marginBottom: 10 }}>
           {[['invoice', 'Invoices'], ['quote', 'Quotations'], ['receipt', 'Receipts']].map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}
         </div>
-        <input type="search" placeholder="Search name or number" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 10 }} />
+        <input type="search" placeholder="Find a guest or document number…" aria-label="Search billing documents" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 10 }} />
         {tab === 'invoice' ? (
           <div className="seg" style={{ marginBottom: 6 }}>
             {['all', 'Unpaid', 'Partially paid', 'Paid'].map((k) => <button key={k} className={f === k ? 'on' : ''} onClick={() => setF(k)}>{k === 'all' ? 'All' : k}</button>)}
