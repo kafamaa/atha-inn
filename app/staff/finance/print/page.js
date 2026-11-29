@@ -13,8 +13,8 @@ function Report() {
   const td = { padding: '5px 8px', borderBottom: '1px solid #dde3e6', textAlign: 'right' };
   return (
     <>
-      <div className="row noprint" style={{ marginBottom: 12 }}><button className="btn pri" onClick={() => window.print()}>Print / Save as PDF</button></div>
-      <div className="paper" style={{ maxWidth: 820, margin: 'auto', fontSize: 14 }}>
+      <div className="row noprint staff-print-toolbar" style={{ marginBottom: 12 }}><a className="btn" href="/staff/finance">← Back to finance</a><button className="btn pri" onClick={() => window.print()}>Print / Save as PDF</button></div>
+      <div className="paper staff-print-document" style={{ maxWidth: 820, margin: 'auto', fontSize: 14 }}>
         <div className="row between" style={{ borderBottom: '2px solid #0b4f5c', paddingBottom: 10, marginBottom: 14 }}>
           <div className="row"><img src={all.settings.logo_url || '/logo.png'} alt="" width="54" height="54" style={{ borderRadius: '50%' }} /><div><b style={{ fontSize: 20 }}>{all.settings.name}</b><br />{all.settings.address}</div></div>
           <div style={{ textAlign: 'right' }}><b style={{ fontSize: 18 }}>Financial report</b><br />{monthLabel(m)}</div>
