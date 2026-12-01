@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import PublicNav from '@/components/PublicNav';
+import PublicMotion from '@/components/PublicMotion';
 import IslandGuide from '@/components/IslandGuide';
 import { IslandExperience } from '@/components/IslandExperience';
 
@@ -19,6 +20,7 @@ export default async function ExplorePage() {
   return (
     <>
       <PublicNav info={info} />
+      <PublicMotion />
       <main className="island-guide-page">
         <div className="island-guide-page-hero">
           <div className="section">
