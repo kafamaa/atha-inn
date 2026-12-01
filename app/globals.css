@@ -910,3 +910,96 @@ body:has(.staff-top){background:#f4f8f7;color:#18383d}
  .staff-mobile-nav .staff-nav-label{text-overflow:ellipsis;max-width:100%;overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.staff-spin{animation:none}.staff-main-modern button,.staff-top button,.staff-page-intro button{transition:none!important}}
+
+
+/* ATHA INN · modern animated staff/admin experience (motion-safe) */
+body:has(.staff-top){
+  background:
+    radial-gradient(ellipse 65% 45% at 6% -5%,rgba(128,221,202,.16),transparent 70%),
+    radial-gradient(ellipse 45% 42% at 100% 14%,rgba(120,190,215,.11),transparent 70%),
+    #f4f8f7;
+}
+.staff-top{border-bottom:1px solid rgba(205,233,224,.8);box-shadow:0 12px 35px rgba(16,70,67,.055)}
+.staff-top .brand img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.staff-top .brand:hover img{transform:rotate(-4deg) scale(1.05)}
+.staff-tabs a{position:relative;isolation:isolate;transition:background-color .25s,color .25s,transform .25s,box-shadow .25s}
+.staff-tabs a:hover{transform:translateY(-2px)}
+.staff-tabs a.on{box-shadow:0 4px 15px rgba(24,127,106,.09)}
+.staff-tabs a.on:after{content:"";position:absolute;bottom:-10px;left:24%;right:24%;height:3px;border-radius:4px;background:#12a493;box-shadow:0 0 9px rgba(19,180,156,.3)}
+.staff-mobile-nav a.on{position:relative}
+.staff-mobile-nav a.on:before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;background:#10a793;border-radius:0 0 6px 6px}
+.staff-route-stage{animation:atha-route-appear .4s cubic-bezier(.22,1,.36,1) both;transform-origin:50% 0%}
+.staff-section-head{animation:atha-heading-appear .42s ease-out both}
+.staff-section-head h1{background:linear-gradient(125deg,#153f47 20%,#0d7a72 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.staff-welcome-banner{background:linear-gradient(115deg,#144c52 0%,#0a7878 55%,#135d72 100%);background-size:170% 170%;animation:atha-banner-breathe 13s ease-in-out infinite alternate;box-shadow:0 22px 55px rgba(8,79,78,.17)}
+.staff-welcome-banner:before{content:"";position:absolute;inset:-120% auto auto -35%;width:45%;height:300%;z-index:-1;transform:rotate(27deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);pointer-events:none;animation:atha-soft-glow 14s ease-in-out infinite}
+.staff-welcome-banner:after{animation:atha-halo-drift 16s ease-in-out infinite alternate}
+.staff-banner-count{box-shadow:0 10px 35px rgba(2,52,53,.12)}
+.staff-welcome-banner h2 span{display:inline-block;animation:atha-sparkle 5s ease-in-out infinite}
+.staff-occupancy-track span{transition:width 1s cubic-bezier(.16,1,.3,1)}
+.staff-quick-actions>a,.staff-quick-actions>button,.staff-main-modern .card,.staff-kpis .kpi,.staff-module-mini-stats>div,.staff-page-intro{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.staff-main-modern .card:hover,.staff-kpis .kpi:hover,.staff-module-mini-stats>div:hover{border-color:#c9e5db;box-shadow:0 16px 38px rgba(16,76,72,.075)}
+.staff-kpis .kpi{position:relative;overflow:hidden}
+.staff-kpis .kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:linear-gradient(180deg,#78d2b3,#159f8b);transform:scaleY(0);transform-origin:bottom;transition:transform .28s}
+.staff-kpis .kpi:hover:before{transform:scaleY(1)}
+.staff-kpis .kpi b{font-variant-numeric:tabular-nums}
+.staff-quick-actions>a,.staff-quick-actions>button{position:relative;overflow:hidden}
+.staff-quick-actions>a:before,.staff-quick-actions>button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(197,244,232,.27),transparent 80%);transform:translateX(-110%);transition:transform .65s}
+.staff-quick-actions>a:hover:before,.staff-quick-actions>button:hover:before{transform:translateX(110%)}
+.staff-quick-actions>a:hover .staff-quick-icon,.staff-quick-actions>button:hover .staff-quick-icon{transform:rotate(-7deg) scale(1.08);background:#d6f2e8}
+.staff-quick-icon,.staff-action-arrow{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
+.staff-quick-actions>a:hover .staff-action-arrow,.staff-quick-actions>button:hover .staff-action-arrow{transform:translate(3px,-3px)}
+.staff-main-modern .seg button{transition:background-color .18s ease,color .18s,box-shadow .18s}
+.staff-main-modern .seg button.on{animation:atha-tab-pop .24s ease-out}
+.staff-main-modern .btn.pri,.staff-main-modern .btn.coral,.staff-section-actions .btn.pri{box-shadow:0 7px 20px rgba(10,105,96,.12)}
+.staff-main-modern .btn.pri:hover,.staff-main-modern .btn.coral:hover,.staff-section-actions .btn.pri:hover{box-shadow:0 12px 26px rgba(11,112,98,.22)}
+.staff-main-modern .board .tile,.staff-main-modern .gal-admin .g{transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s,border-color .26s}
+.staff-main-modern .board .tile:hover{transform:translateY(-4px)}
+.staff-main-modern input:not([type=checkbox]):not([type=radio]),.staff-main-modern textarea,.staff-main-modern select,.staff-sheet-content input:not([type=checkbox]):not([type=radio]),.staff-sheet-content textarea,.staff-sheet-content select{
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.staff-main-modern input:focus,.staff-main-modern textarea:focus,.staff-main-modern select:focus,.staff-sheet-content input:focus,.staff-sheet-content textarea:focus,.staff-sheet-content select:focus{
+  border-color:#19a493;box-shadow:0 0 0 4px rgba(30,172,148,.12);outline:none;background:#fff;
+}
+.staff-module-tabs button.on{animation:atha-tab-pop .22s cubic-bezier(.2,.9,.3,1)}
+.staff-page-intro{background:linear-gradient(120deg,#ffffff,#f0faf6,#ffffff);background-size:170% auto}
+.staff-tips-toggle:hover{background:#dcf3e8;transform:translateY(-1px)}
+.staff-page-tips{animation:atha-tips-reveal .24s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+.staff-sheet-overlay{animation:atha-overlay-in .22s ease both}
+.staff-sheet-card{animation:atha-sheet-in .32s cubic-bezier(.2,.8,.2,1) both}
+.staff-loading{position:relative;overflow:hidden;background:linear-gradient(110deg,#fff 15%,#f0f8f5 45%,#fff 75%);background-size:240% 100%;animation:atha-loading-shimmer 1.9s ease-in-out infinite}
+.toast{animation:atha-toast-in .3s cubic-bezier(.22,1,.36,1) both}
+.staff-main-modern .list>.item:hover{background:#f4faf8}
+.staff-route-stage .staff-quick-actions>*{animation:atha-card-rise .42s ease-out both}
+.staff-route-stage .staff-quick-actions>*:nth-child(2){animation-delay:.045s}
+.staff-route-stage .staff-quick-actions>*:nth-child(3){animation-delay:.085s}
+.staff-route-stage .staff-quick-actions>*:nth-child(4){animation-delay:.125s}
+.staff-route-stage .staff-kpis>.kpi{animation:atha-card-rise .45s ease-out both}
+.staff-route-stage .staff-kpis>.kpi:nth-child(2){animation-delay:.055s}
+.staff-route-stage .staff-kpis>.kpi:nth-child(3){animation-delay:.10s}
+.staff-route-stage .staff-kpis>.kpi:nth-child(4){animation-delay:.145s}
+.staff-route-stage .staff-kpis>.kpi:nth-child(5){animation-delay:.19s}
+.staff-login-card{animation:atha-sheet-in .6s cubic-bezier(.22,1,.36,1) both}
+.staff-login-brand{animation:atha-route-appear .7s ease-out both}
+@keyframes atha-route-appear{from{opacity:0;transform:translate3d(0,13px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes atha-heading-appear{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes atha-card-rise{from{opacity:0;transform:translateY(11px) scale(.987)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes atha-tab-pop{from{transform:scale(.975)}to{transform:scale(1)}}
+@keyframes atha-tips-reveal{from{opacity:0;transform:translateY(-7px) scaleY(.98)}to{opacity:1;transform:translateY(0) scaleY(1)}}
+@keyframes atha-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes atha-sheet-in{from{opacity:0;transform:translateY(14px) scale(.986)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes atha-toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes atha-sparkle{0%,85%,100%{transform:scale(1) rotate(0)}90%{transform:scale(1.18) rotate(12deg)}}
+@keyframes atha-banner-breathe{0%{background-position:0 50%}100%{background-position:100% 50%}}
+@keyframes atha-halo-drift{0%{transform:translateX(0)}100%{transform:translateX(-40px)}}
+@keyframes atha-soft-glow{0%,25%,100%{transform:translateX(-120%) rotate(27deg)}60%{transform:translateX(370%) rotate(27deg)}}
+@keyframes atha-loading-shimmer{from{background-position:150% 50%}to{background-position:-70% 50%}}
+@media(hover:none){.staff-main-modern .card:hover,.staff-kpis .kpi:hover,.staff-module-mini-stats>div:hover{transform:none}.staff-quick-actions>a:hover:before,.staff-quick-actions>button:hover:before{transform:translateX(-110%)}}
+@media(prefers-reduced-motion:reduce){
+ .staff-route-stage,.staff-section-head,.staff-welcome-banner,.staff-welcome-banner:before,.staff-welcome-banner:after,.staff-welcome-banner h2 span,
+ .staff-route-stage .staff-kpis>.kpi,.staff-route-stage .staff-quick-actions>*,.staff-sheet-overlay,.staff-sheet-card,.staff-page-tips,.staff-loading,
+ .staff-login-card,.staff-login-brand,.toast,.staff-main-modern .seg button.on{animation:none!important}
+ .staff-main-modern .card,.staff-kpis .kpi,.staff-module-mini-stats>div,.staff-page-intro,.staff-quick-actions>a,.staff-quick-actions>button,
+ .staff-quick-icon,.staff-action-arrow,.staff-top .brand img,.staff-tabs a,.staff-main-modern .board .tile,.staff-main-modern .gal-admin .g{transition:none!important}
+ .staff-occupancy-track span{transition:none!important}
+}
