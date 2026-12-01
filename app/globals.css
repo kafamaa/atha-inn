@@ -1003,3 +1003,98 @@ body:has(.staff-top){
  .staff-quick-icon,.staff-action-arrow,.staff-top .brand img,.staff-tabs a,.staff-main-modern .board .tile,.staff-main-modern .gal-admin .g{transition:none!important}
  .staff-occupancy-track span{transition:none!important}
 }
+
+
+/* ATHA INN public website: cinematic but lightweight guest experience */
+body:has(.pub-nav){background:#f6faf9}
+.pub-nav{box-shadow:0 8px 38px rgba(10,67,70,.055);transition:box-shadow .28s ease,background-color .28s ease}
+.pub-nav .logo img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s}
+.pub-nav .logo:hover img{transform:rotate(-5deg) scale(1.07);filter:drop-shadow(0 5px 8px rgba(12,116,103,.15))}
+.pub-nav .pub-links a{position:relative;transition:color .2s ease,background-color .2s ease}
+.pub-nav .pub-links a:after{content:"";height:2px;position:absolute;bottom:5px;left:15px;right:15px;background:#13a994;border-radius:99px;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.pub-nav .pub-links a:hover:after{transform:scaleX(1)}
+.hero{isolation:isolate;overflow:hidden}
+.hero .bg{animation:atha-public-hero-zoom 18s ease-in-out infinite alternate;will-change:transform}
+.hero .art{animation:atha-public-art-drift 16s ease-in-out infinite alternate}
+.hero .copy{animation:atha-public-hero-enter .85s cubic-bezier(.22,1,.36,1) both}
+.hero .hero-pill{animation:atha-public-soft-pop .8s .2s both}
+.hero .hero-pill-dot{animation:atha-public-pill-pulse 3.5s ease-in-out infinite}
+.hero .copy h1{animation:atha-public-hero-enter .8s .13s both;text-shadow:0 8px 35px rgba(0,40,45,.12)}
+.hero .copy>p{animation:atha-public-hero-enter .8s .25s both}
+.hero .copy>.row{animation:atha-public-hero-enter .8s .36s both}
+.stay-search-section{position:relative;z-index:5}
+.island-booking{box-shadow:0 24px 64px rgba(8,80,83,.14)!important;border:1px solid rgba(226,243,239,.9)}
+.island-booking .stay-submit{position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(17,106,98,.18);transition:transform .24s,box-shadow .24s}
+.island-booking .stay-submit:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(17,106,98,.26)}
+.island-booking .island-arrow{display:inline-block;transition:transform .25s}
+.island-booking .stay-submit:hover .island-arrow{transform:translateX(4px)}
+.island-booking input:focus-visible,.island-booking select:focus-visible{outline:3px solid rgba(30,162,149,.32);outline-offset:2px}
+.pub-reveal{animation:atha-public-reveal .72s cubic-bezier(.2,.8,.2,1) var(--pub-delay,0ms) both;animation-play-state:paused}
+.pub-reveal.pub-in-view{animation-play-state:running}
+.island-story-stats,.island-preview-card,.room-card,.service-card,.info-card,#contact .fact{box-shadow:0 13px 34px rgba(10,65,69,.045)}
+.island-story-stats{border:1px solid #e1efe9;background:linear-gradient(120deg,#fff,#f4fbf8,#fff)}
+.island-story-stats>div{transition:background-color .26s ease}
+.island-story-stats>div:hover{background:rgba(218,245,232,.35)}
+.island-stat-symbol{transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .25s}
+.island-story-stats>div:hover .island-stat-symbol{transform:scale(1.12) rotate(-5deg);background:#d2f2e5}
+.island-preview-card{position:relative;isolation:isolate;overflow:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
+.island-preview-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 95% 5%,rgba(255,255,255,.9),transparent 43%);opacity:.5;transition:opacity .3s}
+.island-preview-card:hover{transform:translateY(-8px);border-color:#b4d9cf;box-shadow:0 24px 48px rgba(13,78,71,.14)}
+.island-preview-card:hover:before{opacity:1}
+.island-preview-icon{transition:transform .32s ease,box-shadow .32s}
+.island-preview-card:hover .island-preview-icon{transform:rotate(-7deg) scale(1.1);box-shadow:0 12px 26px rgba(17,84,75,.09)}
+.island-preview-arrow{display:inline-block;transition:transform .25s ease}
+.island-preview-card:hover .island-preview-arrow{transform:translateX(6px)}
+.rooms-grid .room-card{border:1px solid #e2eee9;overflow:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
+.rooms-grid .room-card:hover{transform:translateY(-7px);border-color:#b5dcd2;box-shadow:0 25px 45px rgba(12,79,72,.12)}
+.rooms-grid .room-card .ph img{transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .5s}
+.rooms-grid .room-card:hover .ph img{transform:scale(1.065);filter:saturate(1.08)}
+.rooms-grid .room-card .btn{transition:transform .2s,box-shadow .2s}
+.rooms-grid .room-card .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,105,100,.18)}
+.service-card{overflow:hidden;border:1px solid #deeee8;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s}
+.service-card:hover{transform:translateY(-7px);box-shadow:0 22px 42px rgba(9,75,69,.10);border-color:#b4d8ce}
+.service-card .service-symbol{transition:transform .38s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.service-card:hover .service-symbol{transform:rotate(-7deg) scale(1.1);background:#d8f3e7}
+.service-card:after{transition:height .25s,opacity .25s}
+.service-card:hover:after{height:6px;opacity:1}
+.gallery-slider-stage{transition:box-shadow .28s ease,transform .28s ease}
+.gallery-slider-stage:hover{box-shadow:0 30px 65px rgba(8,54,65,.23)}
+.gallery-slider-nav,.gallery-slider-expand,.gallery-slider-pause{transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.gallery-slider-dots button{transition:width .24s ease,background-color .24s ease}
+.island-guide-page-hero{position:relative;overflow:hidden;isolation:isolate}
+.island-guide-page-hero:before{content:"";position:absolute;inset:-50%;z-index:-1;background:radial-gradient(circle at 74% 30%,rgba(166,237,220,.2),transparent 26%);animation:atha-public-art-drift 16s infinite alternate ease-in-out}
+.island-guide-page-hero .section h1{animation:atha-public-hero-enter .75s .12s both}
+.island-guide-page-hero .section>p{animation:atha-public-hero-enter .8s .22s both}
+.island-guide-page .discover-group{border-radius:20px}
+.island-guide-page .discover-card{transition:transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .26s}
+.island-guide-page .discover-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(10,63,61,.10)}
+.island-day-item{transition:transform .24s ease,box-shadow .24s ease}
+.island-day-item:hover{transform:translateY(-5px);box-shadow:0 17px 36px rgba(12,79,72,.1)}
+.book-wrap .modern-booking{animation:atha-public-hero-enter .65s ease-out both;box-shadow:0 24px 65px rgba(14,82,80,.10)}
+.book-wrap .modern-room-picks .opt{transition:background-color .22s,border-color .22s,transform .22s,box-shadow .22s}
+.book-wrap .modern-room-picks .opt:hover{transform:translateY(-2px);box-shadow:0 7px 19px rgba(15,79,72,.07)}
+.book-wrap .modern-room-picks .opt.on{box-shadow:0 0 0 3px rgba(15,148,129,.1)}
+.pub-nav .btn,.hero .btn,#contact .btn,.island-preview-bottom .btn,.island-guide-bottom .btn,.modern-booking .actions .btn{transition:transform .23s ease,box-shadow .23s ease,background-color .23s ease}
+.pub-nav .btn:hover,.hero .btn:hover,#contact .btn:hover,.island-preview-bottom .btn:hover,.island-guide-bottom .btn:hover,.modern-booking .actions .btn:hover{transform:translateY(-3px);box-shadow:0 13px 29px rgba(10,71,68,.18)}
+@keyframes atha-public-hero-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes atha-public-reveal{from{opacity:.18;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes atha-public-soft-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes atha-public-hero-zoom{from{transform:scale(1)}to{transform:scale(1.055)}}
+@keyframes atha-public-art-drift{from{transform:translateX(0) scale(1)}to{transform:translateX(-20px) scale(1.025)}}
+@keyframes atha-public-pill-pulse{0%,100%{box-shadow:0 0 0 0 rgba(132,237,205,.3)}50%{box-shadow:0 0 0 6px rgba(132,237,205,0)}}
+@media(max-width:700px){
+ .pub-nav .pub-links{transition:opacity .24s ease,transform .24s ease,visibility .24s ease;transform-origin:top right}
+ .pub-nav .pub-links.is-open{animation:atha-public-soft-pop .24s ease-out both}
+ .island-preview-card:hover,.room-card:hover,.service-card:hover,.island-day-item:hover{transform:none}
+ .hero .bg{animation-duration:25s}
+}
+@media(prefers-reduced-motion:reduce){
+ .pub-reveal,.pub-reveal.pub-in-view,.hero .bg,.hero .art,.hero .copy,.hero .hero-pill,.hero .hero-pill-dot,
+ .hero .copy h1,.hero .copy>p,.hero .copy>.row,.island-guide-page-hero:before,.island-guide-page-hero .section h1,
+ .island-guide-page-hero .section>p,.book-wrap .modern-booking,.pub-nav .pub-links.is-open{animation:none!important;opacity:1!important;transform:none!important}
+ .pub-nav .logo img,.pub-nav .pub-links a,.pub-nav .pub-links a:after,.island-story-stats>div,.island-stat-symbol,
+ .island-preview-card,.island-preview-card:before,.island-preview-icon,.island-preview-arrow,.rooms-grid .room-card,.rooms-grid .room-card .ph img,
+ .service-card,.service-card .service-symbol,.service-card:after,.gallery-slider-stage,.gallery-slider-nav,.gallery-slider-expand,
+ .gallery-slider-pause,.gallery-slider-dots button,.island-day-item,.island-guide-page .discover-card,.book-wrap .modern-room-picks .opt,
+ .pub-nav .btn,.hero .btn,#contact .btn,.island-preview-bottom .btn,.island-guide-bottom .btn,.modern-booking .actions .btn{transition:none!important}
+}
