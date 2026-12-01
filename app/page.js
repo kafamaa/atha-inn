@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import PublicNav from '@/components/PublicNav';
+import PublicMotion from '@/components/PublicMotion';
 import StaySearch from '@/components/StaySearch';
 import { IslandIntroduction } from '@/components/IslandExperience';
 import Gallery from '@/components/Gallery';
@@ -54,6 +55,7 @@ export default async function Home() {
   return (
     <>
       <PublicNav info={info} />
+      <PublicMotion />
       <section className="hero">
         {info.hero_url ? <img className="bg" src={info.hero_url} alt="" /> : <LagoonArt />}
         <div className="copy">
