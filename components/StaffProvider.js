@@ -184,7 +184,7 @@ export default function StaffProvider({ children }) {
             <button type="button" className="btn pri" onClick={() => open('bookingForm')}>+ New booking</button>
           </div>
         </div>
-        {loaded ? children : <div className="staff-loading" role="status">Loading your dashboard…</div>}
+        <div key={path} className="staff-route-stage">{loaded ? children : <div className="staff-loading" role="status">Loading your dashboard…</div>}</div>
       </main>
       <nav className="nav-bottom staff-mobile-nav" aria-label="Mobile staff navigation">{nav(true)}</nav>
       {Cmp ? <Cmp key={top.key} {...top.props} /> : null}
