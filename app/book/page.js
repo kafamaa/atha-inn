@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import PublicNav from '@/components/PublicNav';
+import PublicMotion from '@/components/PublicMotion';
 import { addD, ATHA_WHATSAPP, today, nights, num, dL, waLink } from '@/lib/util';
 
 function BookForm() {
@@ -155,6 +156,7 @@ export default function BookPage() {
   return (
     <>
       <PublicNav info={null} />
+      <PublicMotion />
       <main className="book-wrap">
         <Suspense fallback={<div className="empty">Loading…</div>}>
           <BookForm />
