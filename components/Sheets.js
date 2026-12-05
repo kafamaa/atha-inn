@@ -142,7 +142,7 @@ function RoomForm({ id }) {
   async function save(e) {
     e.preventDefault();
     const f = formData(e);
-    const row = { name: f.name.trim(), type: f.type, rate: +f.rate || 0, max_guests: +f.max_guests || 1, description: f.description, facilities: f.facilities, notes: f.notes, sort: +f.sort || 0, is_public: !!f.is_public, photo };
+    const row = { name: f.name.trim(), type: f.type, rate: +f.rate || 0, max_guests: 5, description: f.description, facilities: f.facilities, notes: f.notes, sort: +f.sort || 0, is_public: !!f.is_public, photo };
     const q = id ? supabase.from('rooms').update(row).eq('id', id) : supabase.from('rooms').insert(row);
     if (await run(q, 'Room saved')) close();
   }
@@ -157,7 +157,7 @@ function RoomForm({ id }) {
           <label>Room name / number<input name="name" required defaultValue={r.name || ''} placeholder="101" /></label>
           <label>Type<input name="type" defaultValue={r.type || ''} placeholder="Double room" /></label>
           <label>Price per night ({settings.base})<input name="rate" type="number" step="0.01" min="0" defaultValue={r.rate ?? ''} /></label>
-          <label>Max guests<input name="max_guests" type="number" min="1" defaultValue={r.max_guests || 2} /></label>
+          <div className="full room-capacity-admin"><b>Standard room capacity</b><span>Up to 3 adults, or 2 adults with up to 3 children (maximum 5 guests).</span><span>Extra bed: MVR 50 each, subject to availability.</span></div>
           <label>Order on website<input name="sort" type="number" defaultValue={r.sort || 0} /></label>
           <label className="check" style={{ alignSelf: 'end' }}><input type="checkbox" name="is_public" defaultChecked={r.is_public ?? true} />Published on website</label>
           <label className="full">Facilities (comma separated)<input name="facilities" defaultValue={r.facilities || ''} placeholder="Air conditioning, Hot water, Wi-Fi, Private bathroom" /></label>
