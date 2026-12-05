@@ -1098,3 +1098,15 @@ body:has(.pub-nav){background:#f6faf9}
  .gallery-slider-pause,.gallery-slider-dots button,.island-day-item,.island-guide-page .discover-card,.book-wrap .modern-room-picks .opt,
  .pub-nav .btn,.hero .btn,#contact .btn,.island-preview-bottom .btn,.island-guide-bottom .btn,.modern-booking .actions .btn{transition:none!important}
 }
+
+
+/* Room capacity and extra-bed information */
+.room-capacity-note,.room-extra-bed-note{margin:5px 0 0;font-size:13px;line-height:1.5;color:#52716d}
+.room-extra-bed-note{font-weight:700;color:#0b786c}
+.room-occupancy-guidance{display:grid;gap:5px;margin:14px 0;padding:14px 16px;border:1px solid #d6eae2;border-radius:14px;background:linear-gradient(120deg,#f3fbf7,#fff);color:#42635d;font-size:14px;line-height:1.5}
+.room-occupancy-guidance b{color:#14584f;font-size:14px}
+.extra-bed-request{display:grid;gap:7px;max-width:260px;margin:10px 0 16px;font-weight:650}
+.extra-bed-request input{max-width:150px}
+.extra-bed-request small{font-weight:400;line-height:1.45}
+.room-capacity-admin{display:grid;gap:5px;padding:12px 14px;border-radius:12px;background:#f0f8f4;border:1px solid #d9ece3;color:#496960;font-size:13px;line-height:1.5}
+.room-capacity-admin b{color:#155b50;font-size:14px}
