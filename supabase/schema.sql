@@ -100,6 +100,7 @@ create table if not exists public.rooms (
 );
 alter table public.rooms add column if not exists facilities text default '';
 alter table public.rooms alter column max_guests set default 5;
+update public.rooms set max_guests = 5 where max_guests <> 5;
 
 -- ---------- reservations ----------
 -- status: request (from website, no room yet) → booked (Confirmed) → in (Checked in) → out (Checked out); or cancel
