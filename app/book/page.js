@@ -15,7 +15,9 @@ function BookForm() {
   const [rooms, setRooms] = useState(null);
   const [picks, setPicks] = useState(params.get('room') ? [params.get('room')] : []);
   const [count, setCount] = useState(1);
-  const [adults, setAdults] = useState(() => Math.min(20, Math.max(1, Number(params.get('adults')) || 2)));
+  const [adults, setAdults] = useState(() => Math.min(3, Math.max(1, Number(params.get('adults')) || 2)));
+  const [children, setChildren] = useState(0);
+  const [extraBeds, setExtraBeds] = useState(0);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
@@ -44,6 +46,8 @@ function BookForm() {
   const wa = ATHA_WHATSAPP;
   const chosen = (rooms || []).filter((r) => picks.includes(r.id));
   const nRooms = chosen.length || count;
+  const maxAdults = (children > 0 ? 2 : 3) * nRooms;
+  const maxChildren = adults > 2 * nRooms ? 0 : 3 * nRooms;
   const est = chosen.length ? chosen.reduce((a, r) => a + r.rate * n, 0) : 0;
   const toggle = (id) => setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
@@ -52,6 +56,12 @@ function BookForm() {
     setErr('');
     const f = Object.fromEntries(new FormData(e.currentTarget));
     setStep(2);
+    const adultCount = Number(f.adults || adults);
+    const childCount = Number(f.children || children);
+    if (adultCount > 3 * nRooms) return setErr(`A room allows up to 3 adults. For ${nRooms} room${nRooms > 1 ? 's' : ''}, the adult limit is ${3 * nRooms}.`);
+    if (childCount > 3 * nRooms) return setErr(`A room allows up to 3 children with no more than 2 adults. For ${nRooms} room${nRooms > 1 ? 's' : ''}, the child limit is ${3 * nRooms}.`);
+    if (adultCount + childCount > 5 * nRooms) return setErr(`Maximum occupancy is 5 guests per room. For ${nRooms} room${nRooms > 1 ? 's' : ''}, please reduce the total to ${5 * nRooms} guests.`);
+    if (childCount > 0 && adultCount > 2 * nRooms) return setErr(`When children are staying, the limit is 2 adults per room. For ${nRooms} room${nRooms > 1 ? 's' : ''}, please reduce the adults to ${2 * nRooms} or fewer.`);
     if (rooms && rooms.length === 0) return setErr('No rooms are free for these dates. Please try other dates or WhatsApp us.');
     if (rooms && nRooms > rooms.length) return setErr(`Only ${rooms.length} room${rooms.length === 1 ? ' is' : 's are'} free for these dates.`);
     setBusy(true);
@@ -60,6 +70,7 @@ function BookForm() {
       extras.breakfast ? `Breakfast requested (${breakfastGuests} people per room; price to be confirmed)` : null,
       extras.kitchen ? 'Kitchen use requested (MVR 150; terms to be confirmed)' : null,
       extras.motorcycle ? 'Motorcycle rental requested (MVR 250 / 24 hours; availability to be confirmed)' : null,
+      extraBeds > 0 ? `Extra beds requested: ${extraBeds} (MVR 50 each; availability and final charge to be confirmed)` : null,
     ].filter(Boolean);
     const extraNote = wants.length ? `Additional services:\n${wants.join('\n')}\n` : '';
     const p = { ...f, message: (pref + extraNote + (f.message || '')).slice(0, 1000), rooms: nRooms, check_in: ci, check_out: co };
@@ -100,9 +111,26 @@ function BookForm() {
       <div className="fg">
         <label>Check-in<input type="date" required min={today()} value={ci} onChange={(e) => { setCi(e.target.value); if (co <= e.target.value) setCo(addD(e.target.value, 1)); }} /></label>
         <label>Check-out<input type="date" required min={addD(ci || today(), 1)} value={co} onChange={(e) => setCo(e.target.value)} /></label>
-        <label>Adults<input name="adults" type="number" min="1" max="20" value={adults} onChange={(e) => setAdults(Math.min(20, Math.max(1, +e.target.value || 1)))} /></label>
-        <label>Children<input name="children" type="number" min="0" max="20" defaultValue="0" /></label>
+        <label>Adults<input name="adults" type="number" min="1" max={maxAdults} value={adults} onChange={(e) => {
+          const next = Math.max(1, Math.min(maxAdults, +e.target.value || 1));
+          setAdults(next);
+          if (next > 2 * nRooms) setChildren(0);
+        }} /></label>
+        <label>Children<input name="children" type="number" min="0" max={maxChildren} value={children} onChange={(e) => {
+          const next = Math.max(0, Math.min(maxChildren, +e.target.value || 0));
+          setChildren(next);
+          if (next > 0 && adults > 2 * nRooms) setAdults(2 * nRooms);
+        }} /></label>
       </div>
+      <div className="room-occupancy-guidance">
+        <b>Room occupancy</b>
+        <span>Maximum 5 guests per room: up to 3 adults, or 2 adults with up to 3 children.</span>
+        <span>Extra bed: MVR 50 each, subject to availability.</span>
+      </div>
+      <label className="extra-bed-request">Extra beds requested (optional)
+        <input type="number" min="0" max={3 * nRooms} value={extraBeds} onChange={(e) => setExtraBeds(Math.max(0, Math.min(3 * nRooms, +e.target.value || 0)))} />
+        <small className="muted">MVR 50 per extra bed. We will confirm availability and the final charge.</small>
+      </label>
 
       <h2 style={{ fontSize: 18, margin: '20px 0 10px' }}>{n > 0 ? `Free rooms · ${n} night${n === 1 ? '' : 's'}` : 'Choose your dates'}</h2>
       {rooms === null ? <p className="muted">Checking…</p> : rooms.length === 0 ? (
@@ -115,7 +143,7 @@ function BookForm() {
             {rooms.map((r) => (
               <label key={r.id} className={`opt ${picks.includes(r.id) ? 'on' : ''}`}>
                 <input type="checkbox" checked={picks.includes(r.id)} onChange={() => toggle(r.id)} />
-                <span style={{ flex: 1 }}><b>{r.type || 'Room'} {r.name}</b><br /><span className="small muted">Up to {r.max_guests} guests</span></span>
+                <span style={{ flex: 1 }}><b>{r.type || 'Room'} {r.name}</b><br /><span className="small muted">Up to 3 adults, or 2 adults + 3 children</span></span>
                 <span className="amt">{cur} {num(r.rate)}<br /><span className="small muted">/ night</span></span>
               </label>
             ))}
@@ -147,7 +175,7 @@ function BookForm() {
         <button className="btn coral" disabled={busy || n < 1}>{busy ? 'Sending…' : 'Send booking request'}</button>
         <a className="btn" href={waLink(wa, `Hello ${name}, I would like to book a room.`)} target="_blank" rel="noopener">Ask on WhatsApp</a>
       </div>
-      <p className="small muted">Prices are per room per night and may not include taxes. Final price is on your confirmation.</p>
+      <p className="small muted">Room limit: 5 guests. Extra beds cost MVR 50 each; availability and final charges are confirmed by ATHA INN. Room prices are per room per night and may not include taxes.</p>
     </form>
   );
 }
