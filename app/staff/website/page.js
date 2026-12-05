@@ -80,7 +80,7 @@ function Rooms() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
     const n = Math.min(60, Math.max(1, +f.n || 1));
-    const rows = [...Array(n)].map((_, i) => ({ name: String(101 + i), type: f.type, rate: +f.rate || 0, max_guests: 2, sort: i, facilities: 'Air conditioning, Hot water, Wi-Fi' }));
+    const rows = [...Array(n)].map((_, i) => ({ name: String(101 + i), type: f.type, rate: +f.rate || 0, max_guests: 5, sort: i, facilities: 'Air conditioning, Hot water, Wi-Fi' }));
     await run(supabase.from('rooms').insert(rows), `${n} rooms created — tap one to edit`);
   }
   const toggle = (r) => run(supabase.from('rooms').update({ is_public: !r.is_public }).eq('id', r.id), r.is_public ? 'Hidden from website' : 'Published');
@@ -105,7 +105,7 @@ function Rooms() {
         {rooms.map((r) => (
           <div key={r.id} className="item" style={{ cursor: 'default', flexWrap: 'wrap' }}>
             {r.photo ? <img src={r.photo} alt="" style={{ width: 64, height: 48, objectFit: 'cover', borderRadius: 8 }} /> : <span style={{ width: 64, height: 48, borderRadius: 8, background: 'var(--soft)' }} />}
-            <div className="grow"><b>{r.name} · {r.type}</b><span className="small muted">{money(r.rate, settings.base)} / night · {r.max_guests} guests{r.facilities ? ` · ${r.facilities}` : ''}</span></div>
+            <div className="grow"><b>{r.name} · {r.type}</b><span className="small muted">{money(r.rate, settings.base)} / night · max 5 guests{r.facilities ? ` · ${r.facilities}` : ''}</span></div>
             <div className="row">
               <button className={`btn sm ${r.is_public ? '' : 'danger'}`} onClick={() => toggle(r)}>{r.is_public ? 'Published' : 'Hidden'}</button>
               <button className="btn sm pri" onClick={() => open('roomForm', { id: r.id })}>Edit</button>
