@@ -7,7 +7,7 @@ export default function StaySearch() {
   const router = useRouter();
   const [checkIn, setCheckIn] = useState(() => addD(today(), 1));
   const [checkOut, setCheckOut] = useState(() => addD(today(), 3));
-  const [guests, setGuests] = useState(2);
+  const [adults, setAdults] = useState(2);
   const [error, setError] = useState('');
   const stayNights = nights(checkIn, checkOut);
   function search(e) {
@@ -17,7 +17,7 @@ export default function StaySearch() {
       setError('Please select valid dates. Check-out must be after check-in.');
       return;
     }
-    router.push(`/book?checkin=${encodeURIComponent(checkIn)}&checkout=${encodeURIComponent(checkOut)}&adults=${guests}`);
+    router.push(`/book?checkin=${encodeURIComponent(checkIn)}&checkout=${encodeURIComponent(checkOut)}&adults=${adults}`);
   }
   return (
     <form className="stay-search island-booking" onSubmit={search} aria-label="Find availability at ATHA INN">
@@ -42,9 +42,9 @@ export default function StaySearch() {
         <label htmlFor="stay-check-out"><span className="field-caption">CHECK-OUT</span>
           <input id="stay-check-out" type="date" required min={addD(checkIn || today(), 1)} value={checkOut} onChange={(e) => setCheckOut(e.target.value)}/>
         </label>
-        <label htmlFor="stay-guests"><span className="field-caption">GUESTS</span>
-          <select id="stay-guests" value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
-            {Array.from({length:10},(_,i)=>i+1).map((n) => <option value={n} key={n}>{n} {n===1?'guest':'guests'}</option>)}
+        <label htmlFor="stay-adults"><span className="field-caption">ADULTS</span>
+          <select id="stay-adults" value={adults} onChange={(e) => setAdults(Number(e.target.value))}>
+            {[1,2,3].map((n) => <option value={n} key={n}>{n} {n===1?'adult':'adults'}</option>)}
           </select>
         </label>
         <button className="btn pri stay-submit" type="submit">
