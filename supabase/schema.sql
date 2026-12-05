@@ -99,6 +99,7 @@ create table if not exists public.rooms (
   created_at timestamptz not null default now()
 );
 alter table public.rooms add column if not exists facilities text default '';
+alter table public.rooms alter column max_guests set default 5;
 
 -- ---------- reservations ----------
 -- status: request (from website, no room yet) → booked (Confirmed) → in (Checked in) → out (Checked out); or cancel
@@ -324,7 +325,9 @@ begin
   if adult_count > 3 * room_count then raise exception 'Maximum 3 adults per room'; end if;
   if child_count > 3 * room_count then raise exception 'Maximum 3 children per room'; end if;
   if adult_count + child_count > 5 * room_count then raise exception 'Maximum 5 guests per room'; end if;
-  if child_count > 0 and adult_count > 2 * room_count then raise exception 'When children are staying, maximum 2 adults per room'; end if;
+  if greatest(0, adult_count - 2 * room_count) + ceil(child_count::numeric / 3)::int > room_count then
+    raise exception 'Each room allows up to 3 adults, or 2 adults with up to 3 children';
+  end if;
   if (select count(*) from public.bookings
       where status = 'request' and phone = p->>'phone' and created_at > now() - interval '1 hour') >= 5 then
     raise exception 'Too many requests. Please call or WhatsApp us';
