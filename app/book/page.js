@@ -46,8 +46,10 @@ function BookForm() {
   const wa = ATHA_WHATSAPP;
   const chosen = (rooms || []).filter((r) => picks.includes(r.id));
   const nRooms = chosen.length || count;
-  const maxAdults = (children > 0 ? 2 : 3) * nRooms;
-  const maxChildren = adults > 2 * nRooms ? 0 : 3 * nRooms;
+  const mixedRoomsNeeded = Math.ceil(children / 3);
+  const maxAdults = 3 * nRooms - mixedRoomsNeeded;
+  const adultOnlyRoomsNeeded = Math.max(0, adults - 2 * nRooms);
+  const maxChildren = 3 * (nRooms - adultOnlyRoomsNeeded);
   const est = chosen.length ? chosen.reduce((a, r) => a + r.rate * n, 0) : 0;
   const toggle = (id) => setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
@@ -61,7 +63,7 @@ function BookForm() {
     if (adultCount > 3 * nRooms) return setErr(`A room allows up to 3 adults. For ${nRooms} room${nRooms > 1 ? 's' : ''}, the adult limit is ${3 * nRooms}.`);
     if (childCount > 3 * nRooms) return setErr(`A room allows up to 3 children with no more than 2 adults. For ${nRooms} room${nRooms > 1 ? 's' : ''}, the child limit is ${3 * nRooms}.`);
     if (adultCount + childCount > 5 * nRooms) return setErr(`Maximum occupancy is 5 guests per room. For ${nRooms} room${nRooms > 1 ? 's' : ''}, please reduce the total to ${5 * nRooms} guests.`);
-    if (childCount > 0 && adultCount > 2 * nRooms) return setErr(`When children are staying, the limit is 2 adults per room. For ${nRooms} room${nRooms > 1 ? 's' : ''}, please reduce the adults to ${2 * nRooms} or fewer.`);
+    if (Math.max(0, adultCount - 2 * nRooms) + Math.ceil(childCount / 3) > nRooms) return setErr('Please split the guests across rooms: each room allows up to 3 adults, or 2 adults with up to 3 children.');
     if (rooms && rooms.length === 0) return setErr('No rooms are free for these dates. Please try other dates or WhatsApp us.');
     if (rooms && nRooms > rooms.length) return setErr(`Only ${rooms.length} room${rooms.length === 1 ? ' is' : 's are'} free for these dates.`);
     setBusy(true);
@@ -120,7 +122,8 @@ function BookForm() {
         <label>Children<input name="children" type="number" min="0" max={maxChildren} value={children} onChange={(e) => {
           const next = Math.max(0, Math.min(maxChildren, +e.target.value || 0));
           setChildren(next);
-          if (next > 0 && adults > 2 * nRooms) setAdults(2 * nRooms);
+          const maxAllowedAdults = 3 * nRooms - Math.ceil(next / 3);
+          if (adults > maxAllowedAdults) setAdults(maxAllowedAdults);
         }} /></label>
       </div>
       <div className="room-occupancy-guidance">
