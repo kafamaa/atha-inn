@@ -117,7 +117,8 @@ function BookForm() {
         <label>Adults<input name="adults" type="number" min="1" max={maxAdults} value={adults} onChange={(e) => {
           const next = Math.max(1, Math.min(maxAdults, +e.target.value || 1));
           setAdults(next);
-          if (next > 2 * nRooms) setChildren(0);
+          const adultOnlyRooms = Math.max(0, next - 2 * nRooms);
+          setChildren((current) => Math.min(current, 3 * (nRooms - adultOnlyRooms)));
         }} /></label>
         <label>Children<input name="children" type="number" min="0" max={maxChildren} value={children} onChange={(e) => {
           const next = Math.max(0, Math.min(maxChildren, +e.target.value || 0));
