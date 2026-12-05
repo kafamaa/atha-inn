@@ -82,16 +82,17 @@ function BookForm() {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ bookingId, phone: f.phone }),
     }).catch(() => {});
-    setDone({ ...p, bookingId, roomName: chosen.length ? `Room ${chosen.map((r) => r.name).join(', ')}` : `${nRooms} room${nRooms > 1 ? 's' : ''}` });
+    setDone({ ...p, extraBeds, bookingId, roomName: chosen.length ? `Room ${chosen.map((r) => r.name).join(', ')}` : `${nRooms} room${nRooms > 1 ? 's' : ''}` });
   }
 
   if (done) {
-    const text = `Hello ${name}, I just sent a booking request: ${done.guest}, ${dL(done.check_in)} to ${dL(done.check_out)}, ${done.roomName}, ${done.adults} adult(s).`;
+    const text = `Hello ${name}, I just sent a booking request: ${done.guest}, ${dL(done.check_in)} to ${dL(done.check_out)}, ${done.roomName}, ${done.adults} adult(s), ${done.children || 0} child(ren).${done.extraBeds ? ` Extra beds requested: ${done.extraBeds} (MVR 50 each).` : ''}`;
     return (
       <div className="card" style={{ textAlign: 'center', padding: 28 }}>
         <div className="booking-steps"><span className="done">1 · Details</span><span className="done">2 · Request sent</span><span>3 · Confirmation</span></div>
         <h1 style={{ fontSize: 28, marginBottom: 8 }}>Request received!</h1>
         <p>Thank you, {done.guest}. We will confirm your stay from {dL(done.check_in)} to {dL(done.check_out)} by phone or WhatsApp soon.</p>
+        <p className="muted">Guests: {done.adults} adult(s) and {done.children || 0} child(ren).{done.extraBeds ? ` Extra beds requested: ${done.extraBeds} · MVR 50 each, subject to availability.` : ''}</p>
         <p className="muted">Your booking is pending our review. A request is not yet a confirmed reservation.</p>
         {done.bookingId ? <div className="booking-ref"><span>Booking reference</span><strong>{done.bookingId}</strong><p className="small muted">Keep your booking reference and the phone number you entered to check progress.</p></div> : null}
         {done.bookingId ? <Link className="btn pri" href={`/track?ref=${encodeURIComponent(done.bookingId)}`}>Track booking progress</Link> : null}
