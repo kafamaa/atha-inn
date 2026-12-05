@@ -107,7 +107,9 @@ export default async function Home() {
                 <div className="ph">{ph ? <img src={ph} alt={`Room ${r.name}`} loading="lazy" /> : r.type || r.name}</div>
                 <div className="bd">
                   <h3 style={{ fontSize: 20 }}>{r.type || `Room ${r.name}`}</h3>
-                  <span className="muted small">Room {r.name} · up to {r.max_guests} guests</span>
+                  <span className="muted small">Room {r.name} · maximum 5 guests</span>
+                  <p className="room-capacity-note">Up to 3 adults, or 2 adults with up to 3 children.</p>
+                  <p className="room-extra-bed-note">Extra bed: MVR 50 each · on request</p>
                   {facList(r.facilities).length ? <div className="fac">{facList(r.facilities).map((f) => <span key={f}>{f}</span>)}</div> : null}
                   {r.description ? <p style={{ margin: '4px 0', whiteSpace: 'pre-line' }}>{r.description}</p> : null}
                   <div className="row between" style={{ marginTop: 'auto' }}>
