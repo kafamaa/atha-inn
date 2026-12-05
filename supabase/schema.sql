@@ -89,7 +89,7 @@ create table if not exists public.rooms (
   name text not null,
   type text default '',
   rate numeric not null default 0,
-  max_guests int not null default 2,
+  max_guests int not null default 5,
   status text not null default 'ready',
   description text default '',
   photo text default '',
@@ -306,7 +306,13 @@ $$;
 drop function if exists public.request_booking(jsonb);
 create function public.request_booking(p jsonb) returns uuid
 language plpgsql security definer set search_path = public as $$
-declare rid uuid; ci date := (p->>'check_in')::date; co date := (p->>'check_out')::date;
+declare
+  rid uuid;
+  ci date := (p->>'check_in')::date;
+  co date := (p->>'check_out')::date;
+  adult_count int := greatest(1, least(50, coalesce((p->>'adults')::int, 1)));
+  child_count int := greatest(0, least(50, coalesce((p->>'children')::int, 0)));
+  room_count int := greatest(1, least(30, coalesce((p->>'rooms')::int, 1)));
 begin
   if coalesce(trim(p->>'guest'), '') = '' or coalesce(trim(p->>'phone'), '') = '' then
     raise exception 'Please enter your name and phone number';
@@ -315,6 +321,10 @@ begin
     raise exception 'Please choose valid dates';
   end if;
   if co - ci > 60 then raise exception 'For stays over 60 nights please contact us directly'; end if;
+  if adult_count > 3 * room_count then raise exception 'Maximum 3 adults per room'; end if;
+  if child_count > 3 * room_count then raise exception 'Maximum 3 children per room'; end if;
+  if adult_count + child_count > 5 * room_count then raise exception 'Maximum 5 guests per room'; end if;
+  if child_count > 0 and adult_count > 2 * room_count then raise exception 'When children are staying, maximum 2 adults per room'; end if;
   if (select count(*) from public.bookings
       where status = 'request' and phone = p->>'phone' and created_at > now() - interval '1 hour') >= 5 then
     raise exception 'Too many requests. Please call or WhatsApp us';
@@ -322,8 +332,7 @@ begin
   insert into public.bookings (guest, phone, email, country, check_in, check_out, adults, children, rooms_wanted, notes, status, source)
   values (left(trim(p->>'guest'), 120), left(trim(p->>'phone'), 40), left(coalesce(p->>'email', ''), 120),
           left(coalesce(p->>'country', ''), 60), ci, co,
-          greatest(1, least(50, coalesce((p->>'adults')::int, 1))), greatest(0, least(50, coalesce((p->>'children')::int, 0))),
-          greatest(1, least(30, coalesce((p->>'rooms')::int, 1))),
+          adult_count, child_count, room_count,
           left(coalesce(p->>'message', ''), 1000), 'request', 'Website')
   returning id into rid;
   return rid;
