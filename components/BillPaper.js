@@ -111,9 +111,13 @@ export default function BillPaper({ bill: b, settings: st, signature, txns }) {
 // summary: { label, total, received, currency } — the invoice or reservation this payment belongs to
 export function ReceiptPaper({ txn: t, settings: st, signature, summary }) {
   const cur = t.currency;
+  const isPaid = !!summary && summary.total > 0 && summary.received >= summary.total - 0.005;
   return (
     <div style={font}>
       <Head st={st} title="RECEIPT" />
+      {isPaid ? <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '-8px 4px 12px' }}>
+        <div style={{ border: '3px solid #16834b', color: '#16834b', padding: '5px 18px', fontSize: 25, fontWeight: 900, letterSpacing: 3, transform: 'rotate(-8deg)', opacity: 0.88 }}>PAID</div>
+      </div> : null}
       <Who label="RECEIVED FROM" name={t.payer || t.note} no={t.receipt_no} date={t.date} />
       <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 22, fontSize: 13 }}>
         <thead><tr><th style={{ ...hd, textAlign: 'left' }}>DESCRIPTION</th><th style={hd}>METHOD</th><th style={hd}>AMOUNT</th></tr></thead>
@@ -136,6 +140,9 @@ export function ReceiptPaper({ txn: t, settings: st, signature, summary }) {
         </tbody>
       </table>
       <Foot st={st} signature={signature} foot={st.footer_r} bank={false} />
+      {isPaid ? <p style={{ margin: '24px 0 0', textAlign: 'center', fontSize: 13, lineHeight: 1.6 }}>
+        Good morning! Hope you enjoyed your stay. Your payment receipt is attached. We’d really appreciate it if you could share your feedback about your experience. Safe travels, and we hope to welcome you again! 😊
+      </p> : null}
     </div>
   );
 }
