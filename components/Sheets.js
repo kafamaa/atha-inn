@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase';
 import { useStaff } from '@/lib/staffContext';
 import { Sheet, Opts, Chip } from '@/components/ui';
 import BillPaper, { ReceiptPaper } from '@/components/BillPaper';
+import SaveImageButton from '@/components/SaveImageButton';
 import {
   BST, CAT_IN, CAT_OUT, METH, PAY_KINDS, SRC, addD, billState, calc, conv, dL, dS, friendly, gid, groupOf, lineTot, money,
   nights, num, paidOf, qtyLines, r2, resizeImage, roomState, today, waLink, waNum,
@@ -410,8 +411,9 @@ function ReceiptSheet({ id }) {
   async function copy() { try { await navigator.clipboard.writeText(text); toast('Copied'); } catch { toast('Could not copy'); } }
   return (
     <Sheet title={`Receipt ${t.receipt_no || ''}`} onClose={close}>
-      <div className="paper"><ReceiptPaper txn={t} settings={settings} signature={signature} summary={sum} /></div>
+      <div className="paper" id={`receipt-image-${t.id}`}><ReceiptPaper txn={t} settings={settings} signature={signature} summary={sum} /></div>
       <div className="actions">
+        <SaveImageButton targetId={`receipt-image-${t.id}`} filename={`ATHA-INN-Receipt-${t.receipt_no || t.id}`} />
         <a className="btn pri" href={`/staff/billing/print?receipt=${t.id}`} target="_blank" rel="noopener">Print / PDF</a>
         {waNum(phone) ? <a className="btn" href={waLink(phone, text)} target="_blank" rel="noopener">Send on WhatsApp</a> : null}
         <button className="btn" onClick={copy}>Copy text</button>
@@ -604,8 +606,9 @@ function BillSheet({ id }) {
     <Sheet title={`${isQ ? 'Quotation' : 'Invoice'} ${b.no}`} onClose={close}>
       <p><Chip s={s} />{b.from_quote ? <span className="muted small"> from {b.from_quote}</span> : null}
         {!isQ ? <span className="muted small"> · balance {money(Math.max(0, c.total - paid), b.currency)}</span> : null}</p>
-      <div className="paper"><BillPaper bill={b} settings={st} signature={signature} txns={txns} /></div>
+      <div className="paper" id={`bill-image-${b.id}`}><BillPaper bill={b} settings={st} signature={signature} txns={txns} /></div>
       <div className="actions">
+        <SaveImageButton targetId={`bill-image-${b.id}`} filename={`ATHA-INN-${isQ ? "Quotation" : "Invoice"}-${b.no || b.id}`} />
         {!isQ && s[0] !== 'Paid' ? <button className="btn pri" onClick={() => open('payment', { link: b.booking_id ? { booking_id: b.booking_id } : { bill_id: b.id }, due: c.total - paid, cur: b.currency, payer: b.customer, kind: paid ? 'Balance payment' : 'Deposit' })}>Record payment</button> : null}
         {isQ && b.status !== 'converted' ? <button className="btn pri" onClick={convert}>Turn into invoice</button> : null}
         <a className="btn" href={`/staff/billing/print?id=${b.id}`} target="_blank" rel="noopener">Print / PDF</a>
