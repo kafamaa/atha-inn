@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useStaff } from '@/lib/staffContext';
 import BillPaper, { ReceiptPaper } from '@/components/BillPaper';
+import SaveImageButton from '@/components/SaveImageButton';
 import { calc, dL, gid, paidOf } from '@/lib/util';
 import { resCharge, resPaid, resRooms } from '@/components/Sheets';
 
@@ -32,10 +33,11 @@ function Print() {
     <>
       <div className="row noprint staff-print-toolbar" style={{ marginBottom: 12 }}>
         <a href="/staff/billing" className="btn">← Back to billing</a>
+        <SaveImageButton targetId="print-document" filename="ATHA-INN-document" />
         <button className="btn pri" onClick={() => window.print()}>Print / Save as PDF</button>
         <span className="small muted">To get a PDF, choose “Save as PDF” as the printer.</span>
       </div>
-      <div className="paper staff-print-document" style={{ maxWidth: 800, margin: 'auto' }}>{paper}</div>
+      <div className="paper staff-print-document" id="print-document" style={{ maxWidth: 800, margin: 'auto' }}>{paper}</div>
     </>
   );
 }
